@@ -1,0 +1,22 @@
+{
+  "name": "alumni-mentorship-platform-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verified Alumni Mentorship Matching and Engagement Platform",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:server": "npm --prefix server run build",
+    "build:client": "npm --prefix client run build",
+    "test:server": "npm --prefix server test",
+    "seed": "npm --prefix server run seed"
+  },
+  "keywords": [
+    "mentorship",
+    "alumni",
+    "matching-engine",
+    "university"
+  ],
+  "author": "Engineering Team",
+  "license": "ISC"
+}
