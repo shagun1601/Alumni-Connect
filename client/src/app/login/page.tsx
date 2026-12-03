@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { GraduationCap, Lock, Mail, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
+import { GraduationCap, Lock, Mail, ArrowRight, AlertCircle } from 'lucide-react';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -37,11 +37,6 @@ export default function LoginPage() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleDemoFill = (demoEmail: string) => {
-    setEmail(demoEmail);
-    setPassword('Password123!');
   };
 
   return (
@@ -113,51 +108,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {/* Demo Accounts Quick-Fill Chips */}
-        <div className="pt-4 border-t border-slate-100">
-          <span className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2 text-center">
-            One-Click Demo Account Autofill
-          </span>
-          <div className="flex flex-wrap gap-1.5 justify-center">
-            <button
-              type="button"
-              onClick={() => handleDemoFill('alex.chen@student.edu')}
-              className="text-[11px] px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
-            >
-              Student (Alex)
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDemoFill('rohan.mehta@alumni.edu')}
-              className="text-[11px] px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
-            >
-              Mentor (Rohan @ Google)
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDemoFill('officer@university.edu')}
-              className="text-[11px] px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
-            >
-              Alumni Officer
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDemoFill('placement@university.edu')}
-              className="text-[11px] px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
-            >
-              Placement Officer
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDemoFill('admin@university.edu')}
-              className="text-[11px] px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
-            >
-              Administrator
-            </button>
-          </div>
-        </div>
-
-        <div className="text-center text-xs text-slate-500 pt-2 space-y-1">
+        <div className="text-center text-xs text-slate-500 pt-4 border-t border-slate-100 space-y-1">
           <p>
             Need a student account?{' '}
             <Link href="/register/student" className="text-emerald-600 font-semibold hover:underline">

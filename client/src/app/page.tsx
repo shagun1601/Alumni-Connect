@@ -2,8 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '@/context/AuthContext';
 import {
   ShieldCheck,
   Lock,
@@ -11,22 +9,15 @@ import {
   Sparkles,
   ArrowRight,
   Compass,
-  CheckCircle2,
   Users,
   Target,
-  BarChart,
   Calendar,
   Briefcase,
-  Building,
-  GraduationCap,
 } from 'lucide-react';
 import { api } from '@/lib/api';
 
 export default function HomePage() {
-  const { login, isAuthenticated, user } = useAuth();
-  const router = useRouter();
   const [metrics, setMetrics] = useState<any>(null);
-  const [loggingInRole, setLoggingInRole] = useState<string | null>(null);
 
   useEffect(() => {
     api.get('/mentors?limit=6')
@@ -38,18 +29,6 @@ export default function HomePage() {
       })
       .catch(() => {});
   }, []);
-
-  const handleQuickDemoLogin = async (email: string, targetPath: string, roleName: string) => {
-    try {
-      setLoggingInRole(roleName);
-      await login(email, 'Password123!');
-      router.push(targetPath);
-    } catch (err) {
-      console.error('Demo login failed:', err);
-    } finally {
-      setLoggingInRole(null);
-    }
-  };
 
   return (
     <div className="flex flex-col">
@@ -117,108 +96,62 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Quick Demo Login Hub Card */}
+            {/* Platform Workflow Overview Card */}
             <div className="lg:col-span-5">
               <div className="bg-slate-800/90 rounded-2xl border border-slate-700 p-6 shadow-2xl backdrop-blur-sm">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-700">
                   <div>
-                    <h3 className="font-bold text-white text-base">Quick Demo Credentials Hub</h3>
-                    <p className="text-xs text-slate-400">One-click evaluation logins for review</p>
+                    <h3 className="font-bold text-white text-base">Structured Mentorship Workflow</h3>
+                    <p className="text-xs text-slate-400">Built for verified alumni & university oversight</p>
                   </div>
                   <span className="text-[10px] bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded font-mono border border-emerald-800">
-                    5 Roles Available
+                    {metrics?.totalMentors || 50}+ Mentors
                   </span>
                 </div>
 
-                <div className="space-y-2.5 mt-4">
-                  <button
-                    onClick={() => handleQuickDemoLogin('alex.chen@student.edu', '/student/dashboard', 'Student')}
-                    disabled={!!loggingInRole}
-                    className="w-full text-left p-3 rounded-lg bg-slate-900/80 hover:bg-slate-700/80 border border-slate-700 transition-all flex items-center justify-between group"
-                  >
+                <div className="space-y-3 mt-4">
+                  <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-700 flex items-start gap-3">
+                    <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                     <div>
-                      <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-blue-400"></span>
-                        Student: Alex Chen
-                      </div>
-                      <div className="text-[11px] text-slate-400">Senior CS • Matches, Goals, Sessions, Chat</div>
+                      <div className="text-xs font-bold text-white">1. Institutional Verification</div>
+                      <div className="text-[11px] text-slate-400">Alumni credentials are verified by Alumni Relations before entering mentor discovery.</div>
                     </div>
-                    <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">
-                      {loggingInRole === 'Student' ? 'Logging in...' : 'Launch →'}
-                    </span>
-                  </button>
+                  </div>
 
-                  <button
-                    onClick={() => handleQuickDemoLogin('rohan.mehta@alumni.edu', '/mentor/dashboard', 'Mentor')}
-                    disabled={!!loggingInRole}
-                    className="w-full text-left p-3 rounded-lg bg-slate-900/80 hover:bg-slate-700/80 border border-slate-700 transition-all flex items-center justify-between group"
-                  >
+                  <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-700 flex items-start gap-3">
+                    <Target className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
                     <div>
-                      <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        Mentor: Rohan Mehta (Staff Eng @ Google)
-                      </div>
-                      <div className="text-[11px] text-slate-400">Capacity limits, request approvals, notes</div>
+                      <div className="text-xs font-bold text-white">2. Explainable Career Matching</div>
+                      <div className="text-[11px] text-slate-400">Students receive transparent match scores across goals, skills, industry, and availability.</div>
                     </div>
-                    <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">
-                      {loggingInRole === 'Mentor' ? 'Logging in...' : 'Launch →'}
-                    </span>
-                  </button>
+                  </div>
 
-                  <button
-                    onClick={() => handleQuickDemoLogin('officer@university.edu', '/officer/dashboard', 'Alumni Officer')}
-                    disabled={!!loggingInRole}
-                    className="w-full text-left p-3 rounded-lg bg-slate-900/80 hover:bg-slate-700/80 border border-slate-700 transition-all flex items-center justify-between group"
-                  >
+                  <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-700 flex items-start gap-3">
+                    <Users className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                     <div>
-                      <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                        Alumni Relations Officer: Sarah Jenkins
-                      </div>
-                      <div className="text-[11px] text-slate-400">Verification approvals, health audit, analytics</div>
+                      <div className="text-xs font-bold text-white">3. Protected Mentor Capacity</div>
+                      <div className="text-[11px] text-slate-400">Strict concurrent mentee limits, request throttling, and easy pause/decline controls.</div>
                     </div>
-                    <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">
-                      {loggingInRole === 'Alumni Officer' ? 'Logging in...' : 'Launch →'}
-                    </span>
-                  </button>
+                  </div>
 
-                  <button
-                    onClick={() => handleQuickDemoLogin('placement@university.edu', '/officer/dashboard', 'Placement Officer')}
-                    disabled={!!loggingInRole}
-                    className="w-full text-left p-3 rounded-lg bg-slate-900/80 hover:bg-slate-700/80 border border-slate-700 transition-all flex items-center justify-between group"
-                  >
+                  <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-700 flex items-start gap-3">
+                    <Calendar className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
                     <div>
-                      <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-purple-400"></span>
-                        Placement Officer: Michael Torres
-                      </div>
-                      <div className="text-[11px] text-slate-400">Programme outcomes, career readiness trends</div>
+                      <div className="text-xs font-bold text-white">4. Sessions, Goals & Feedback</div>
+                      <div className="text-[11px] text-slate-400">In-platform scheduling, goal tracking, and private messaging with zero contact exposure.</div>
                     </div>
-                    <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">
-                      {loggingInRole === 'Placement Officer' ? 'Logging in...' : 'Launch →'}
-                    </span>
-                  </button>
-
-                  <button
-                    onClick={() => handleQuickDemoLogin('admin@university.edu', '/admin/settings', 'Admin')}
-                    disabled={!!loggingInRole}
-                    className="w-full text-left p-3 rounded-lg bg-slate-900/80 hover:bg-slate-700/80 border border-slate-700 transition-all flex items-center justify-between group"
-                  >
-                    <div>
-                      <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-rose-400"></span>
-                        Administrator: Dr. Arthur Vance
-                      </div>
-                      <div className="text-[11px] text-slate-400">Matching weights, audit logs, user governance</div>
-                    </div>
-                    <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">
-                      {loggingInRole === 'Admin' ? 'Logging in...' : 'Launch →'}
-                    </span>
-                  </button>
+                  </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-700/80 text-[11px] text-slate-400 text-center">
-                  Password for all seed accounts: <code className="text-emerald-400 font-mono">Password123!</code>
+                <div className="mt-5 pt-4 border-t border-slate-700/80 flex items-center justify-between gap-3">
+                  <span className="text-[11px] text-slate-400">Already have an account?</span>
+                  <Link
+                    href="/login"
+                    className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <span>Sign In</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
             </div>
