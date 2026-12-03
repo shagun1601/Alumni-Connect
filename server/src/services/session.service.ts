@@ -123,7 +123,7 @@ export class SessionService {
       type: 'SESSION',
       title: 'New Session Scheduled',
       message: `A new mentoring session "${data.title}" was scheduled for ${scheduledDate.toLocaleDateString()}.`,
-      link: `/mentorships/${mentorship._id}/sessions`,
+      link: isStudent ? '/mentor/sessions' : '/student/sessions',
     });
 
     return session;
@@ -181,7 +181,7 @@ export class SessionService {
       type: 'SESSION',
       title: 'Session Rescheduled',
       message: `The session "${session.title}" was rescheduled to ${newDate.toLocaleString()}.`,
-      link: `/mentorships/${session.mentorshipId}/sessions`,
+      link: isStudent ? '/mentor/sessions' : '/student/sessions',
     });
 
     return session;
@@ -221,7 +221,7 @@ export class SessionService {
       type: 'FEEDBACK',
       title: 'Session Completed - Feedback Requested',
       message: `Your session "${session.title}" is marked complete. Please share your feedback!`,
-      link: `/mentorships/${session.mentorshipId}/feedback`,
+      link: `/student/mentorships/${session.mentorshipId}`,
     });
 
     return session;

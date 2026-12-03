@@ -126,16 +126,22 @@ export function sanitizeMentorshipForStudent(mentorship: any): any {
   if (!mentorship) return null;
   const doc = mentorship.toObject ? mentorship.toObject() : JSON.parse(JSON.stringify(mentorship));
 
-  if (doc.mentorId) {
-    delete doc.mentorId.email;
-    delete doc.mentorId.phoneNumber;
-    delete doc.mentorId.institutionalId;
-    if (doc.mentorId.userId) {
-      delete doc.mentorId.userId.email;
-      delete doc.mentorId.userId.phoneNumber;
-      delete doc.mentorId.userId.passwordHash;
-    }
-  }
+  const stripContactFields = (target: any) => {
+    if (!target || typeof target !== 'object') return;
+    delete target.email;
+    delete target.phoneNumber;
+    delete target.institutionalId;
+    delete target.passwordHash;
+    delete target.verificationNotes;
+    delete target.verifiedAt;
+    delete target.verifiedBy;
+  };
+
+  stripContactFields(doc.mentorId);
+  stripContactFields(doc.mentorId?.userId);
+  stripContactFields(doc.mentorUserId);
+  stripContactFields(doc.mentorProfileId);
+  stripContactFields(doc.mentorProfileId?.userId);
 
   return doc;
 }

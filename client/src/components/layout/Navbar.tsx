@@ -145,7 +145,7 @@ export function Navbar() {
               <div className="flex items-center gap-3">
                 {/* Notifications Bell */}
                 <Link
-                  href={role === 'STUDENT' ? '/student/notifications' : '/mentor/dashboard'}
+                  href="/notifications"
                   className="relative p-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
                   title="Notifications"
                 >

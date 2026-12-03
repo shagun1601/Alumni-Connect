@@ -142,4 +142,39 @@ describe('7. Sessions, Goals, Feedback & Messaging Test Suite', () => {
     expect(getMsgRes.status).toBe(200);
     expect(getMsgRes.body.data.length).toBeGreaterThan(0);
   });
+
+  it('S7. Blocks non-participants from reading/modifying sessions and handles regex search safely', async () => {
+    const otherLogin = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ email: 'priya.sharma@student.edu', password: 'Password123!' });
+    const otherToken = otherLogin.body.data.token;
+
+    const getSessRes = await request(app)
+      .get(`/api/v1/mentorships/${activeMentorshipId}/sessions`)
+      .set('Authorization', `Bearer ${otherToken}`);
+    expect(getSessRes.status).toBe(403);
+
+    const patchNotesRes = await request(app)
+      .patch(`/api/v1/sessions/${scheduledSessionId}/notes`)
+      .set('Authorization', `Bearer ${otherToken}`)
+      .send({ notes: 'Unauthorized overwrite attempt' });
+    expect(patchNotesRes.status).toBe(403);
+
+    const cancelRes = await request(app)
+      .patch(`/api/v1/sessions/${scheduledSessionId}/status`)
+      .set('Authorization', `Bearer ${otherToken}`)
+      .send({ status: 'CANCELLED' });
+    expect(cancelRes.status).toBe(403);
+
+    const officerLogin = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ email: 'officer@university.edu', password: 'Password123!' });
+    const auditRes = await request(app)
+      .post('/api/v1/admin/jobs/engagement-audit')
+      .set('Authorization', `Bearer ${officerLogin.body.data.token}`);
+    expect(auditRes.status).toBe(200);
+
+    const searchRes = await request(app).get('/api/v1/mentors?search=C%2B%2B%28');
+    expect(searchRes.status).toBe(200);
+  });
 });

@@ -52,7 +52,7 @@ export class EngagementService {
             type: 'ENGAGEMENT',
             title: 'Mentorship Check-In',
             message: 'It has been a couple weeks since your last mentoring activity. Reach out to your mentor to schedule your next session!',
-            link: `/mentorships/${mentorship._id}`,
+            link: `/student/mentorships/${mentorship._id}`,
           });
         }
       }

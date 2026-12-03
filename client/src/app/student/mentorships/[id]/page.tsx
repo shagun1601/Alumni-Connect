@@ -6,47 +6,55 @@ import { useAuth } from '@/context/AuthContext';
 import { api } from '@/lib/api';
 import {
   Calendar, CheckCircle, Clock, Target, MessageSquare, Star, ArrowLeft,
-  Send, Plus, AlertCircle, Shield, Briefcase, Award, CheckSquare, Square
+  Send, Plus, AlertCircle, Shield, Briefcase, CheckSquare, Square
 } from 'lucide-react';
 import Link from 'next/link';
 
 interface MentorshipDetail {
   _id: string;
-  mentorId: {
+  mentorUserId?: {
     _id: string;
     fullName: string;
-    headline?: string;
+    profilePictureUrl?: string;
+  };
+  mentorProfileId?: {
+    _id: string;
+    fullName: string;
     currentCompany?: string;
     currentRole?: string;
-    profilePhotoUrl?: string;
-    expertise?: string[];
+    industry?: string;
+    skills?: string[];
+    expertiseTags?: string[];
   };
-  studentId: {
+  studentUserId?: {
     _id: string;
     fullName: string;
   };
   status: string;
+  engagementHealth?: string;
   startDate: string;
-  completedAt?: string;
-  totalSessionsCompleted: number;
+  lastActivityAt?: string;
+  endDate?: string;
 }
 
 interface Session {
   _id: string;
   title: string;
-  description?: string;
+  agenda?: string;
   scheduledAt: string;
   durationMinutes: number;
-  meetingLink?: string;
-  status: 'SCHEDULED' | 'COMPLETED' | 'CANCELLED';
-  notes?: string;
+  meetingUrl?: string;
+  status: 'SCHEDULED' | 'COMPLETED' | 'CANCELLED' | 'RESCHEDULED';
+  studentNotes?: string;
+  mentorNotes?: string;
 }
 
 interface ActionItem {
   _id: string;
-  description: string;
+  title: string;
+  description?: string;
   dueDate?: string;
-  completed: boolean;
+  status: 'PENDING' | 'COMPLETED';
 }
 
 interface Goal {
@@ -54,15 +62,14 @@ interface Goal {
   title: string;
   description?: string;
   targetDate?: string;
-  status: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
-  actionItems: ActionItem[];
+  status: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+  actionItems?: ActionItem[];
 }
 
 interface Message {
   _id: string;
   senderId: string;
   senderRole: string;
-  senderName: string;
   content: string;
   createdAt: string;
 }
@@ -85,7 +92,7 @@ export default function MentorshipWorkspacePage() {
   const [newMessage, setNewMessage] = useState('');
   const [sendingMsg, setSendingMsg] = useState(false);
 
-  // Goal modal / form state
+  // Goal form state
   const [showGoalForm, setShowGoalForm] = useState(false);
   const [goalTitle, setGoalTitle] = useState('');
   const [goalDesc, setGoalDesc] = useState('');
@@ -94,13 +101,16 @@ export default function MentorshipWorkspacePage() {
   // Session form state
   const [showSessionForm, setShowSessionForm] = useState(false);
   const [sessionTitle, setSessionTitle] = useState('');
-  const [sessionDesc, setSessionDesc] = useState('');
+  const [sessionAgenda, setSessionAgenda] = useState('');
   const [sessionDate, setSessionDate] = useState('');
   const [sessionDuration, setSessionDuration] = useState('45');
-  const [sessionLink, setSessionLink] = useState('');
+  const [sessionUrl, setSessionUrl] = useState('');
 
   // Feedback form state
-  const [rating, setRating] = useState(5);
+  const [overallRating, setOverallRating] = useState(5);
+  const [communicationRating, setCommunicationRating] = useState(5);
+  const [usefulnessRating, setUsefulnessRating] = useState(5);
+  const [goalProgressRating, setGoalProgressRating] = useState(5);
   const [feedbackComment, setFeedbackComment] = useState('');
   const [feedbackSuccess, setFeedbackSuccess] = useState(false);
 
@@ -114,16 +124,16 @@ export default function MentorshipWorkspacePage() {
     setError(null);
     try {
       const [mRes, sRes, gRes, msgRes] = await Promise.all([
-        api.get<MentorshipDetail>(`/mentorships/${id}`),
-        api.get<Session[]>(`/mentorships/${id}/sessions`),
-        api.get<Goal[]>(`/mentorships/${id}/goals`),
-        api.get<Message[]>(`/mentorships/${id}/messages`),
+        api.get<{ data: MentorshipDetail }>(`/mentorships/${id}`),
+        api.get<{ data: Session[] }>(`/mentorships/${id}/sessions`),
+        api.get<{ data: Goal[] }>(`/mentorships/${id}/goals`),
+        api.get<{ data: Message[] }>(`/mentorships/${id}/messages`),
       ]);
 
-      setMentorship(mRes);
-      setSessions(sRes || []);
-      setGoals(gRes || []);
-      setMessages(msgRes || []);
+      setMentorship(mRes?.data || null);
+      setSessions(Array.isArray(sRes?.data) ? sRes.data : []);
+      setGoals(Array.isArray(gRes?.data) ? gRes.data : []);
+      setMessages(Array.isArray(msgRes?.data) ? msgRes.data : []);
     } catch (err: any) {
       setError(err?.message || 'Failed to load mentorship details');
     } finally {
@@ -136,8 +146,10 @@ export default function MentorshipWorkspacePage() {
     if (!newMessage.trim()) return;
     setSendingMsg(true);
     try {
-      const sent = await api.post<Message>(`/mentorships/${id}/messages`, { content: newMessage.trim() });
-      setMessages((prev) => [...prev, sent]);
+      const res = await api.post<{ data: Message }>(`/mentorships/${id}/messages`, { content: newMessage.trim() });
+      if (res?.data) {
+        setMessages((prev) => [...prev, res.data]);
+      }
       setNewMessage('');
     } catch (err: any) {
       alert(err.message || 'Failed to send message');
@@ -150,12 +162,14 @@ export default function MentorshipWorkspacePage() {
     e.preventDefault();
     if (!goalTitle.trim()) return;
     try {
-      const newGoal = await api.post<Goal>(`/mentorships/${id}/goals`, {
+      const res = await api.post<{ data: Goal }>(`/mentorships/${id}/goals`, {
         title: goalTitle.trim(),
         description: goalDesc.trim() || undefined,
-        targetDate: goalTargetDate || undefined,
+        targetDate: goalTargetDate ? new Date(goalTargetDate).toISOString() : undefined,
       });
-      setGoals((prev) => [newGoal, ...prev]);
+      if (res?.data) {
+        setGoals((prev) => [res.data, ...prev]);
+      }
       setShowGoalForm(false);
       setGoalTitle('');
       setGoalDesc('');
@@ -169,19 +183,21 @@ export default function MentorshipWorkspacePage() {
     e.preventDefault();
     if (!sessionTitle.trim() || !sessionDate) return;
     try {
-      const newSession = await api.post<Session>(`/mentorships/${id}/sessions`, {
+      const res = await api.post<{ data: Session }>(`/mentorships/${id}/sessions`, {
         title: sessionTitle.trim(),
-        description: sessionDesc.trim() || undefined,
+        agenda: sessionAgenda.trim() || undefined,
         scheduledAt: new Date(sessionDate).toISOString(),
         durationMinutes: parseInt(sessionDuration, 10),
-        meetingLink: sessionLink.trim() || undefined,
+        meetingUrl: sessionUrl.trim() || '',
       });
-      setSessions((prev) => [newSession, ...prev]);
+      if (res?.data) {
+        setSessions((prev) => [res.data, ...prev]);
+      }
       setShowSessionForm(false);
       setSessionTitle('');
-      setSessionDesc('');
+      setSessionAgenda('');
       setSessionDate('');
-      setSessionLink('');
+      setSessionUrl('');
     } catch (err: any) {
       alert(err.message || 'Failed to schedule session');
     }
@@ -191,7 +207,10 @@ export default function MentorshipWorkspacePage() {
     e.preventDefault();
     try {
       await api.post(`/mentorships/${id}/feedback`, {
-        rating,
+        overallRating,
+        communicationRating,
+        usefulnessRating,
+        goalProgressRating,
         comments: feedbackComment.trim() || undefined,
       });
       setFeedbackSuccess(true);
@@ -203,7 +222,7 @@ export default function MentorshipWorkspacePage() {
   if (loading) {
     return (
       <div className="max-w-6xl mx-auto px-4 py-12 text-center text-slate-500">
-        <Clock className="w-8 h-8 animate-spin mx-auto text-indigo-600 mb-3" />
+        <Clock className="w-8 h-8 animate-spin mx-auto text-emerald-600 mb-3" />
         <p>Loading mentorship workspace...</p>
       </div>
     );
@@ -229,13 +248,16 @@ export default function MentorshipWorkspacePage() {
     );
   }
 
-  const mentor = mentorship.mentorId;
+  const mentorProfile = mentorship.mentorProfileId;
+  const mentorName = mentorProfile?.fullName || mentorship.mentorUserId?.fullName || 'Verified Alumni Mentor';
+  const mentorSkills = mentorProfile?.skills?.length ? mentorProfile.skills : mentorProfile?.expertiseTags || [];
+  const completedSessionsCount = sessions.filter((s) => s.status === 'COMPLETED').length;
+  const currentUserId = user?.id || (user as any)?._id;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      {/* Header breadcrumb */}
       <div className="flex items-center gap-2 mb-6 text-sm text-slate-500">
-        <Link href="/student/dashboard" className="flex items-center gap-1 hover:text-indigo-600">
+        <Link href="/student/dashboard" className="flex items-center gap-1 hover:text-emerald-600">
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Link>
         <span>/</span>
@@ -246,25 +268,25 @@ export default function MentorshipWorkspacePage() {
       <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mb-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-indigo-600 to-indigo-800 text-white flex items-center justify-center font-bold text-2xl shadow-inner shrink-0">
-              {mentor?.fullName?.charAt(0) || 'M'}
+            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-600 to-emerald-800 text-white flex items-center justify-center font-bold text-2xl shadow-inner shrink-0">
+              {mentorName.charAt(0)}
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold text-slate-900">{mentor?.fullName}</h1>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-2xl font-bold text-slate-900">{mentorName}</h1>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 flex items-center gap-1">
                   <CheckCircle className="w-3.5 h-3.5" /> Verified Alumni
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
                   {mentorship.status}
                 </span>
               </div>
               <p className="text-slate-600 mt-1 flex items-center gap-2 text-sm">
                 <Briefcase className="w-4 h-4 text-slate-400" />
-                {mentor?.currentRole || 'Industry Professional'} {mentor?.currentCompany ? `at ${mentor.currentCompany}` : ''}
+                {mentorProfile?.currentRole || 'Industry Professional'} {mentorProfile?.currentCompany ? `at ${mentorProfile.currentCompany}` : ''}
               </p>
               <div className="flex flex-wrap gap-2 mt-2">
-                {mentor?.expertise?.slice(0, 4).map((skill, idx) => (
+                {mentorSkills.slice(0, 4).map((skill, idx) => (
                   <span key={idx} className="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded">
                     {skill}
                   </span>
@@ -274,7 +296,7 @@ export default function MentorshipWorkspacePage() {
           </div>
 
           <div className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <Shield className="w-5 h-5 text-indigo-600 shrink-0" />
+            <Shield className="w-5 h-5 text-emerald-600 shrink-0" />
             <div className="text-xs text-slate-600">
               <span className="font-semibold text-slate-800 block">Privacy-First Communication</span>
               Direct communication is managed via platform messaging and scheduled sessions.
@@ -299,7 +321,7 @@ export default function MentorshipWorkspacePage() {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex items-center gap-2 px-4 py-3 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'border-indigo-600 text-indigo-600'
+                    ? 'border-emerald-600 text-emerald-600'
                     : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'
                 }`}
               >
@@ -311,21 +333,20 @@ export default function MentorshipWorkspacePage() {
         </div>
       </div>
 
-      {/* Tab Contents */}
       {/* 1. OVERVIEW TAB */}
       {activeTab === 'overview' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="md:col-span-2 space-y-6">
             <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
               <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <Target className="w-5 h-5 text-indigo-600" /> Mentorship Goals at a Glance
+                <Target className="w-5 h-5 text-emerald-600" /> Mentorship Goals at a Glance
               </h2>
               {goals.length === 0 ? (
                 <div className="text-center py-8 text-slate-500">
                   <p>No goals defined yet.</p>
                   <button
                     onClick={() => setActiveTab('goals')}
-                    className="mt-3 text-sm text-indigo-600 font-medium hover:underline inline-flex items-center gap-1"
+                    className="mt-3 text-sm text-emerald-600 font-medium hover:underline inline-flex items-center gap-1"
                   >
                     <Plus className="w-4 h-4" /> Add your first goal
                   </button>
@@ -349,9 +370,9 @@ export default function MentorshipWorkspacePage() {
 
             <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
               <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-indigo-600" /> Next Upcoming Session
+                <Calendar className="w-5 h-5 text-emerald-600" /> Next Upcoming Session
               </h2>
-              {sessions.filter((s) => s.status === 'SCHEDULED').length === 0 ? (
+              {sessions.filter((s) => s.status === 'SCHEDULED' || s.status === 'RESCHEDULED').length === 0 ? (
                 <div className="text-center py-8 text-slate-500">
                   <p>No upcoming sessions scheduled.</p>
                   <button
@@ -359,7 +380,7 @@ export default function MentorshipWorkspacePage() {
                       setActiveTab('sessions');
                       setShowSessionForm(true);
                     }}
-                    className="mt-3 text-sm text-indigo-600 font-medium hover:underline inline-flex items-center gap-1"
+                    className="mt-3 text-sm text-emerald-600 font-medium hover:underline inline-flex items-center gap-1"
                   >
                     <Plus className="w-4 h-4" /> Propose a session
                   </button>
@@ -367,26 +388,26 @@ export default function MentorshipWorkspacePage() {
               ) : (
                 <div className="space-y-3">
                   {sessions
-                    .filter((s) => s.status === 'SCHEDULED')
+                    .filter((s) => s.status === 'SCHEDULED' || s.status === 'RESCHEDULED')
                     .slice(0, 2)
                     .map((s) => (
-                      <div key={s._id} className="p-4 bg-indigo-50 border border-indigo-100 rounded-lg">
+                      <div key={s._id} className="p-4 bg-emerald-50 border border-emerald-100 rounded-lg">
                         <div className="flex justify-between items-start">
-                          <h4 className="font-semibold text-indigo-950 text-sm">{s.title}</h4>
-                          <span className="text-xs px-2 py-0.5 rounded font-medium bg-indigo-200 text-indigo-900">
+                          <h4 className="font-semibold text-emerald-950 text-sm">{s.title}</h4>
+                          <span className="text-xs px-2 py-0.5 rounded font-medium bg-emerald-200 text-emerald-900">
                             {s.durationMinutes} mins
                           </span>
                         </div>
-                        <p className="text-xs text-indigo-700 mt-2 flex items-center gap-1">
+                        <p className="text-xs text-emerald-700 mt-2 flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5" />
                           {new Date(s.scheduledAt).toLocaleString()}
                         </p>
-                        {s.meetingLink && (
+                        {s.meetingUrl && (
                           <a
-                            href={s.meetingLink}
+                            href={s.meetingUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-3 inline-block text-xs font-semibold text-indigo-600 hover:underline"
+                            className="mt-3 inline-block text-xs font-semibold text-emerald-700 hover:underline"
                           >
                             Open Meeting Link &rarr;
                           </a>
@@ -409,8 +430,12 @@ export default function MentorshipWorkspacePage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-500">Total Completed Sessions</dt>
-                  <dd className="font-medium text-slate-800">{mentorship.totalSessionsCompleted || 0}</dd>
+                  <dt className="text-xs text-slate-500">Completed Sessions</dt>
+                  <dd className="font-medium text-slate-800">{completedSessionsCount}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-slate-500">Engagement Health</dt>
+                  <dd className="font-medium text-slate-800">{mentorship.engagementHealth || 'HEALTHY'}</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-slate-500">Mentorship Status</dt>
@@ -429,14 +454,14 @@ export default function MentorshipWorkspacePage() {
             <h2 className="text-xl font-bold text-slate-900">Mentorship Sessions</h2>
             <button
               onClick={() => setShowSessionForm(!showSessionForm)}
-              className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
+              className="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 flex items-center gap-2"
             >
               <Plus className="w-4 h-4" /> {showSessionForm ? 'Cancel' : 'Schedule Session'}
             </button>
           </div>
 
           {showSessionForm && (
-            <form onSubmit={handleCreateSession} className="bg-white p-6 rounded-xl border border-indigo-200 shadow-sm space-y-4">
+            <form onSubmit={handleCreateSession} className="bg-white p-6 rounded-xl border border-emerald-200 shadow-sm space-y-4">
               <h3 className="font-semibold text-slate-900">Schedule New Session</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -476,8 +501,8 @@ export default function MentorshipWorkspacePage() {
                   <label className="block text-xs font-medium text-slate-700 mb-1">Meeting Link (Google Meet/Zoom)</label>
                   <input
                     type="url"
-                    value={sessionLink}
-                    onChange={(e) => setSessionLink(e.target.value)}
+                    value={sessionUrl}
+                    onChange={(e) => setSessionUrl(e.target.value)}
                     placeholder="https://meet.google.com/..."
                     className="w-full px-3 py-2 border rounded-lg text-sm"
                   />
@@ -487,15 +512,15 @@ export default function MentorshipWorkspacePage() {
                 <label className="block text-xs font-medium text-slate-700 mb-1">Session Goals / Agenda</label>
                 <textarea
                   rows={2}
-                  value={sessionDesc}
-                  onChange={(e) => setSessionDesc(e.target.value)}
+                  value={sessionAgenda}
+                  onChange={(e) => setSessionAgenda(e.target.value)}
                   placeholder="Outline topics to discuss..."
                   className="w-full px-3 py-2 border rounded-lg text-sm"
                 />
               </div>
               <button
                 type="submit"
-                className="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-700"
+                className="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-emerald-700"
               >
                 Confirm Booking
               </button>
@@ -519,24 +544,24 @@ export default function MentorshipWorkspacePage() {
                           ? 'bg-emerald-100 text-emerald-800'
                           : sess.status === 'CANCELLED'
                           ? 'bg-rose-100 text-rose-800'
-                          : 'bg-indigo-100 text-indigo-800'
+                          : 'bg-blue-100 text-blue-800'
                       }`}>
                         {sess.status}
                       </span>
                     </div>
-                    {sess.description && <p className="text-sm text-slate-600 mt-1">{sess.description}</p>}
+                    {sess.agenda && <p className="text-sm text-slate-600 mt-1">{sess.agenda}</p>}
                     <p className="text-xs text-slate-500 mt-2 flex items-center gap-2">
                       <Clock className="w-3.5 h-3.5" />
                       {new Date(sess.scheduledAt).toLocaleString()} ({sess.durationMinutes} mins)
                     </p>
                   </div>
 
-                  {sess.meetingLink && sess.status === 'SCHEDULED' && (
+                  {sess.meetingUrl && sess.status === 'SCHEDULED' && (
                     <a
-                      href={sess.meetingLink}
+                      href={sess.meetingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-sm font-medium rounded-lg text-center"
+                      className="px-4 py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-sm font-medium rounded-lg text-center"
                     >
                       Join Meeting
                     </a>
@@ -555,14 +580,14 @@ export default function MentorshipWorkspacePage() {
             <h2 className="text-xl font-bold text-slate-900">Career Goals & Action Items</h2>
             <button
               onClick={() => setShowGoalForm(!showGoalForm)}
-              className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
+              className="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 flex items-center gap-2"
             >
               <Plus className="w-4 h-4" /> {showGoalForm ? 'Cancel' : 'Add New Goal'}
             </button>
           </div>
 
           {showGoalForm && (
-            <form onSubmit={handleCreateGoal} className="bg-white p-6 rounded-xl border border-indigo-200 shadow-sm space-y-4">
+            <form onSubmit={handleCreateGoal} className="bg-white p-6 rounded-xl border border-emerald-200 shadow-sm space-y-4">
               <h3 className="font-semibold text-slate-900">Create Mentorship Goal</h3>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Goal Title *</label>
@@ -598,7 +623,7 @@ export default function MentorshipWorkspacePage() {
               </div>
               <button
                 type="submit"
-                className="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-700"
+                className="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-emerald-700"
               >
                 Save Goal
               </button>
@@ -635,18 +660,21 @@ export default function MentorshipWorkspacePage() {
                         Action Items
                       </h5>
                       <div className="space-y-2">
-                        {g.actionItems.map((item) => (
-                          <div key={item._id} className="flex items-center gap-2 text-sm text-slate-700">
-                            {item.completed ? (
-                              <CheckSquare className="w-4 h-4 text-emerald-600" />
-                            ) : (
-                              <Square className="w-4 h-4 text-slate-400" />
-                            )}
-                            <span className={item.completed ? 'line-through text-slate-400' : ''}>
-                              {item.description}
-                            </span>
-                          </div>
-                        ))}
+                        {g.actionItems.map((item) => {
+                          const isCompleted = item.status === 'COMPLETED';
+                          return (
+                            <div key={item._id} className="flex items-center gap-2 text-sm text-slate-700">
+                              {isCompleted ? (
+                                <CheckSquare className="w-4 h-4 text-emerald-600" />
+                              ) : (
+                                <Square className="w-4 h-4 text-slate-400" />
+                              )}
+                              <span className={isCompleted ? 'line-through text-slate-400' : ''}>
+                                {item.title}
+                              </span>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -662,11 +690,11 @@ export default function MentorshipWorkspacePage() {
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[600px]">
           <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">
-                {mentor?.fullName?.charAt(0) || 'M'}
+              <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+                {mentorName.charAt(0)}
               </div>
               <div>
-                <h4 className="font-semibold text-slate-900 text-sm">{mentor?.fullName}</h4>
+                <h4 className="font-semibold text-slate-900 text-sm">{mentorName}</h4>
                 <p className="text-xs text-slate-500">Mentorship Conversation</p>
               </div>
             </div>
@@ -680,18 +708,18 @@ export default function MentorshipWorkspacePage() {
               </div>
             ) : (
               messages.map((m) => {
-                const isMine = m.senderId === user?.id;
+                const isMine = currentUserId ? m.senderId === currentUserId : m.senderRole === user?.role;
                 return (
                   <div key={m._id} className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
                     <div
                       className={`max-w-md rounded-2xl px-4 py-2.5 text-sm ${
                         isMine
-                          ? 'bg-indigo-600 text-white rounded-br-none'
+                          ? 'bg-emerald-600 text-white rounded-br-none'
                           : 'bg-slate-100 text-slate-900 rounded-bl-none'
                       }`}
                     >
                       <p>{m.content}</p>
-                      <span className={`block text-[10px] mt-1 ${isMine ? 'text-indigo-200' : 'text-slate-400'}`}>
+                      <span className={`block text-[10px] mt-1 ${isMine ? 'text-emerald-100' : 'text-slate-400'}`}>
                         {new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
@@ -707,12 +735,12 @@ export default function MentorshipWorkspacePage() {
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               placeholder="Type your message..."
-              className="flex-1 px-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="flex-1 px-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
             <button
               type="submit"
               disabled={sendingMsg || !newMessage.trim()}
-              className="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 flex items-center gap-1"
+              className="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 disabled:opacity-50 flex items-center gap-1"
             >
               <Send className="w-4 h-4" /> Send
             </button>
@@ -737,23 +765,30 @@ export default function MentorshipWorkspacePage() {
             </div>
           ) : (
             <form onSubmit={handleSubmitFeedback} className="space-y-4">
-              <div>
-                <label className="block text-xs font-medium text-slate-700 mb-2">Overall Rating (1 to 5 Stars)</label>
-                <div className="flex gap-2">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <button
-                      type="button"
-                      key={star}
-                      onClick={() => setRating(star)}
-                      className="p-1 text-yellow-400 hover:scale-110 transition-transform"
-                    >
-                      <Star
-                        className={`w-7 h-7 ${star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300'}`}
-                      />
-                    </button>
-                  ))}
+              {[
+                { label: 'Overall Rating', val: overallRating, setter: setOverallRating },
+                { label: 'Communication Clarity', val: communicationRating, setter: setCommunicationRating },
+                { label: 'Guidance Usefulness', val: usefulnessRating, setter: setUsefulnessRating },
+                { label: 'Goal Progress Impact', val: goalProgressRating, setter: setGoalProgressRating },
+              ].map((dim) => (
+                <div key={dim.label}>
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">{dim.label} (1 to 5 Stars)</label>
+                  <div className="flex gap-1.5">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        type="button"
+                        key={star}
+                        onClick={() => dim.setter(star)}
+                        className="p-1 text-yellow-400 hover:scale-110 transition-transform"
+                      >
+                        <Star
+                          className={`w-6 h-6 ${star <= dim.val ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300'}`}
+                        />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              ))}
 
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
@@ -770,7 +805,7 @@ export default function MentorshipWorkspacePage() {
 
               <button
                 type="submit"
-                className="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-indigo-700"
+                className="bg-emerald-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-emerald-700"
               >
                 Submit Feedback
               </button>

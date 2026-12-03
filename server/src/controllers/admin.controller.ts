@@ -6,6 +6,7 @@ import { AuditLogModel } from '../models/AuditLog';
 import { RequestService } from '../services/request.service';
 import { EngagementService } from '../services/engagement.service';
 import { NotFoundError } from '../utils/errors';
+import { escapeRegex } from '../utils/regex';
 
 export class AdminController {
   public static async getUsers(req: AuthenticatedRequest, res: Response, next: NextFunction) {
@@ -18,7 +19,7 @@ export class AdminController {
       if (role) query.role = role;
       if (status) query.status = status;
       if (search) {
-        const regex = new RegExp(search as string, 'i');
+        const regex = new RegExp(escapeRegex(search as string), 'i');
         query.$or = [{ fullName: regex }, { email: regex }];
       }
 

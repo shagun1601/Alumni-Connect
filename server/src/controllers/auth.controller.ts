@@ -125,7 +125,17 @@ export class AuthController {
       res.json({
         success: true,
         data: {
-          user,
+          user: {
+            id: user._id,
+            _id: user._id,
+            email: user.email,
+            fullName: user.fullName,
+            role: user.role,
+            phoneNumber: user.phoneNumber,
+            profilePictureUrl: user.profilePictureUrl,
+            status: user.status,
+            isVerifiedAlumni: user.isVerifiedAlumni,
+          },
           profile,
         },
       });

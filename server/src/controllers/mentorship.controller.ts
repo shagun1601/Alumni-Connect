@@ -103,14 +103,53 @@ export class MentorshipController {
     }
   }
 
+  private static async assertSessionParticipant(sessionId: string, userId: string) {
+    const session = await SessionModel.findById(sessionId);
+    if (!session) {
+      throw new NotFoundError('Session not found.');
+    }
+    const isStudent = session.studentUserId.toString() === userId;
+    const isMentor = session.mentorUserId.toString() === userId;
+    if (!isStudent && !isMentor) {
+      throw new ForbiddenError('You are not a participant in this session.');
+    }
+    return { session, isStudent, isMentor };
+  }
+
+  private static sanitizeSessionNotes(session: any, role: UserRole) {
+    const doc = session.toObject ? session.toObject() : { ...session };
+    if (role === UserRole.STUDENT) {
+      delete doc.mentorNotes;
+    } else if (role === UserRole.ALUMNI_MENTOR) {
+      delete doc.studentNotes;
+    }
+    return doc;
+  }
+
   public static async getSessions(req: AuthenticatedRequest, res: Response, next: NextFunction) {
     try {
       const { id } = req.params;
+      const mentorship = await MentorshipModel.findById(id).lean();
+      if (!mentorship) {
+        throw new NotFoundError('Mentorship not found.');
+      }
+
+      const isStudent = mentorship.studentUserId.toString() === req.user!.userId;
+      const isMentor = mentorship.mentorUserId.toString() === req.user!.userId;
+      const isStaff =
+        req.user!.role === UserRole.ADMIN ||
+        req.user!.role === UserRole.ALUMNI_OFFICER ||
+        req.user!.role === UserRole.PLACEMENT_OFFICER;
+
+      if (!isStudent && !isMentor && !isStaff) {
+        throw new ForbiddenError('Access denied.');
+      }
+
       const sessions = await SessionModel.find({ mentorshipId: id }).sort({ scheduledAt: 1 });
 
       res.json({
         success: true,
-        data: sessions,
+        data: sessions.map((s) => MentorshipController.sanitizeSessionNotes(s, req.user!.role)),
       });
     } catch (error) {
       next(error);
@@ -128,8 +167,8 @@ export class MentorshipController {
       } else if (status === 'RESCHEDULED' && newScheduledAt) {
         session = await SessionService.rescheduleSession(req.user!.userId, sessionId, newScheduledAt);
       } else {
-        session = await SessionModel.findById(sessionId);
-        if (!session) throw new NotFoundError('Session not found');
+        const owned = await MentorshipController.assertSessionParticipant(sessionId, req.user!.userId);
+        session = owned.session;
         session.status = status;
         if (cancellationReason) session.cancellationReason = cancellationReason;
         await session.save();
@@ -137,7 +176,7 @@ export class MentorshipController {
 
       res.json({
         success: true,
-        data: session,
+        data: MentorshipController.sanitizeSessionNotes(session, req.user!.role),
       });
     } catch (error) {
       next(error);
@@ -148,10 +187,9 @@ export class MentorshipController {
     try {
       const { sessionId } = req.params;
       const { notes } = sessionNotesSchema.parse(req.body);
-      const session = await SessionModel.findById(sessionId);
-      if (!session) throw new NotFoundError('Session not found');
+      const { session, isMentor } = await MentorshipController.assertSessionParticipant(sessionId, req.user!.userId);
 
-      if (req.user!.role === UserRole.ALUMNI_MENTOR) {
+      if (isMentor) {
         session.mentorNotes = notes;
       } else {
         session.studentNotes = notes;
@@ -160,7 +198,7 @@ export class MentorshipController {
 
       res.json({
         success: true,
-        data: session,
+        data: MentorshipController.sanitizeSessionNotes(session, req.user!.role),
       });
     } catch (error) {
       next(error);

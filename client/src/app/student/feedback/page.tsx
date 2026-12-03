@@ -1,14 +1,17 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useAuth } from '@/context/AuthContext';
 import { api } from '@/lib/api';
-import { Star, CheckCircle, MessageSquare, Briefcase, Calendar } from 'lucide-react';
+import { Star, Calendar } from 'lucide-react';
 import Link from 'next/link';
 
 interface Mentorship {
   _id: string;
-  mentorId: {
+  mentorUserId?: {
+    _id: string;
+    fullName: string;
+  };
+  mentorProfileId?: {
     _id: string;
     fullName: string;
     currentCompany?: string;
@@ -19,7 +22,6 @@ interface Mentorship {
 }
 
 export default function StudentFeedbackPage() {
-  const { user } = useAuth();
   const [mentorships, setMentorships] = useState<Mentorship[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -30,8 +32,8 @@ export default function StudentFeedbackPage() {
   async function loadMentorships() {
     setLoading(true);
     try {
-      const data = await api.get<Mentorship[]>('/mentorships');
-      setMentorships(data || []);
+      const res = await api.get<{ data: Mentorship[] }>('/mentorships');
+      setMentorships(Array.isArray(res?.data) ? res.data : []);
     } catch (err) {
       console.error(err);
     } finally {
@@ -59,43 +61,47 @@ export default function StudentFeedbackPage() {
           </p>
           <Link
             href="/student/matches"
-            className="mt-4 inline-block px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700"
+            className="mt-4 inline-block px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:bg-emerald-700"
           >
             Find a Mentor
           </Link>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {mentorships.map((m) => (
-            <div key={m._id} className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
-                    {m.mentorId?.fullName?.charAt(0) || 'M'}
+          {mentorships.map((m) => {
+            const mentorName = m.mentorProfileId?.fullName || m.mentorUserId?.fullName || 'Verified Mentor';
+            return (
+              <div key={m._id} className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                      {mentorName.charAt(0)}
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-900">{mentorName}</h3>
+                      <p className="text-xs text-slate-500">
+                        {m.mentorProfileId?.currentRole || 'Mentor'}{' '}
+                        {m.mentorProfileId?.currentCompany ? `at ${m.mentorProfileId.currentCompany}` : ''}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900">{m.mentorId?.fullName}</h3>
-                    <p className="text-xs text-slate-500">
-                      {m.mentorId?.currentRole || 'Mentor'} {m.mentorId?.currentCompany ? `at ${m.mentorId.currentCompany}` : ''}
-                    </p>
+                  <div className="text-xs text-slate-500 flex items-center gap-2 mb-4">
+                    <Calendar className="w-3.5 h-3.5" />
+                    Started: {new Date(m.startDate).toLocaleDateString()}
+                    <span className="px-2 py-0.5 rounded-full bg-slate-100 font-medium text-slate-700 ml-auto">
+                      {m.status}
+                    </span>
                   </div>
                 </div>
-                <div className="text-xs text-slate-500 flex items-center gap-2 mb-4">
-                  <Calendar className="w-3.5 h-3.5" />
-                  Started: {new Date(m.startDate).toLocaleDateString()}
-                  <span className="px-2 py-0.5 rounded-full bg-slate-100 font-medium text-slate-700 ml-auto">
-                    {m.status}
-                  </span>
-                </div>
+                <Link
+                  href={`/student/mentorships/${m._id}`}
+                  className="w-full py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-sm font-medium text-center flex items-center justify-center gap-2"
+                >
+                  <Star className="w-4 h-4" /> Open Mentorship & Submit Feedback
+                </Link>
               </div>
-              <Link
-                href={`/student/mentorships/${m._id}`}
-                className="w-full py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-sm font-medium text-center flex items-center justify-center gap-2"
-              >
-                <Star className="w-4 h-4" /> Open Mentorship & Submit Feedback
-              </Link>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

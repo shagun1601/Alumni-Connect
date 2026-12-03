@@ -6,6 +6,14 @@ import { UserRole } from '../types';
 const router = Router();
 
 router.use(authenticate);
+
+// Alumni Officers and Admins may trigger engagement health audits from the oversight dashboard
+router.post(
+  '/jobs/engagement-audit',
+  requireRoles(UserRole.ADMIN, UserRole.ALUMNI_OFFICER),
+  AdminController.triggerEngagementJob
+);
+
 router.use(requireRoles(UserRole.ADMIN));
 
 router.get('/users', AdminController.getUsers);
@@ -15,6 +23,5 @@ router.get('/settings', AdminController.getSettings);
 router.put('/settings', AdminController.updateSetting);
 router.get('/audit-logs', AdminController.getAuditLogs);
 router.post('/jobs/expire-requests', AdminController.triggerExpiryJob);
-router.post('/jobs/engagement-audit', AdminController.triggerEngagementJob);
 
 export default router;

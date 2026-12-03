@@ -91,6 +91,8 @@ describe('6. Alumni Privacy Protection Test Suite (CRITICAL)', () => {
     if (mentorSubDoc) {
       expect(mentorSubDoc.email).toBeUndefined();
       expect(mentorSubDoc.phoneNumber).toBeUndefined();
+      expect(mentorSubDoc.institutionalId).toBeUndefined();
+      expect(mentorSubDoc.verificationNotes).toBeUndefined();
     }
     const mentorUserDoc = detailRes.body.data.mentorUserId;
     if (mentorUserDoc) {

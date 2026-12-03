@@ -4,6 +4,7 @@ import { AlumnusProfileModel } from '../models/AlumnusProfile';
 import { MatchingService } from '../services/matching.service';
 import { serializeMentorProfile, serializeMentorList } from '../utils/serializers';
 import { NotFoundError } from '../utils/errors';
+import { escapeRegex } from '../utils/regex';
 
 export class MentorDiscoveryController {
   /**
@@ -21,15 +22,15 @@ export class MentorDiscoveryController {
       };
 
       if (industry) {
-        filter.industry = new RegExp(industry as string, 'i');
+        filter.industry = new RegExp(escapeRegex(industry as string), 'i');
       }
 
       if (skill) {
-        filter.skills = { $in: [new RegExp(skill as string, 'i')] };
+        filter.skills = { $in: [new RegExp(escapeRegex(skill as string), 'i')] };
       }
 
       if (search) {
-        const regex = new RegExp(search as string, 'i');
+        const regex = new RegExp(escapeRegex(search as string), 'i');
         filter.$or = [
           { fullName: regex },
           { currentCompany: regex },
