@@ -2,290 +2,419 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ShieldCheck,
   Lock,
   Clock,
   Sparkles,
   ArrowRight,
-  Compass,
+  ArrowUpRight,
+  Search,
   Users,
-  Target,
-  Calendar,
-  Briefcase,
+  Plus,
+  Compass,
 } from 'lucide-react';
 import { api } from '@/lib/api';
 
+const CATEGORY_TABS = [
+  { id: 'ALL', label: 'All' },
+  { id: 'Software', label: 'Software & Tech' },
+  { id: 'Data', label: 'Data & AI' },
+  { id: 'Finance', label: 'Product & Finance' },
+];
+
 export default function HomePage() {
-  const [metrics, setMetrics] = useState<any>(null);
+  const router = useRouter();
+  const [metrics, setMetrics] = useState<{ totalMentors: number; featuredMentors: any[] } | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState('ALL');
 
   useEffect(() => {
-    api.get('/mentors?limit=6')
+    api.get('/mentors?limit=12')
       .then((res) => {
         setMetrics({
-          totalMentors: res?.pagination?.total || 52,
+          totalMentors: res?.pagination?.total || res?.data?.length || 52,
           featuredMentors: res?.data || [],
         });
       })
       .catch(() => {});
   }, []);
 
+  const handleHeroSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    router.push(q ? `/student/mentors?search=${encodeURIComponent(q)}` : '/student/mentors');
+  };
+
+  const allMentors = metrics?.featuredMentors || [];
+  const filteredMentors =
+    activeCategory === 'ALL'
+      ? allMentors.slice(0, 3)
+      : allMentors
+          .filter((m: any) => {
+            const haystack = `${m.industry || ''} ${m.currentRole || ''} ${(m.skills || []).join(' ')}`.toLowerCase();
+            if (activeCategory === 'Software') return /software|cloud|system|web|full|backend|frontend/.test(haystack);
+            if (activeCategory === 'Data') return /data|ai|ml|machine|analytics|science/.test(haystack);
+            if (activeCategory === 'Finance') return /product|finance|quant|strategy|consult|bank/.test(haystack);
+            return true;
+          })
+          .slice(0, 3);
+
+  const visibleMentors = filteredMentors.length > 0 ? filteredMentors : allMentors.slice(0, 3);
+
   return (
-    <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white py-16 sm:py-24 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-                <ShieldCheck className="w-4 h-4" />
-                <span>University-Verified Alumni Network • 50+ Seeded Mentors</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-                Connect with Alumni. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">
-                  Protecting Mentor Time & Privacy.
-                </span>
-              </h1>
-
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                A university software engineering platform connecting ambitious students with vetted alumni mentors. Features explainable multi-factor career matching, strict capacity limits, zero contact leakage, and full session progress tracking.
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap gap-4 pt-2">
-                <Link
-                  href="/register/student"
-                  className="px-6 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg hover:shadow-emerald-500/20 transition-all flex items-center gap-2"
-                >
-                  <span>Student Registration</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-
-                <Link
-                  href="/register/alumni"
-                  className="px-6 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition-all"
-                >
-                  <span>Alumni Verification Portal</span>
-                </Link>
-
-                <Link
-                  href="/student/mentors"
-                  className="px-5 py-3 rounded-lg bg-transparent hover:bg-slate-800/80 text-emerald-400 border border-emerald-500/30 text-sm font-medium transition-all flex items-center gap-2"
-                >
-                  <Compass className="w-4 h-4" />
-                  <span>Browse Directory</span>
-                </Link>
-              </div>
-
-              {/* Core Invariants Guarantees */}
-              <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-300">
-                <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-800/50 border border-slate-800">
-                  <Lock className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Zero Contact Leakage</span>
-                </div>
-                <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-800/50 border border-slate-800">
-                  <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Atomic Capacity Check</span>
-                </div>
-                <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-800/50 border border-slate-800">
-                  <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Explainable Match Engine</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Platform Workflow Overview Card */}
-            <div className="lg:col-span-5">
-              <div className="bg-slate-800/90 rounded-2xl border border-slate-700 p-6 shadow-2xl backdrop-blur-sm">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-700">
-                  <div>
-                    <h3 className="font-bold text-white text-base">Structured Mentorship Workflow</h3>
-                    <p className="text-xs text-slate-400">Built for verified alumni & university oversight</p>
-                  </div>
-                  <span className="text-[10px] bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded font-mono border border-emerald-800">
-                    {metrics?.totalMentors || 50}+ Mentors
-                  </span>
-                </div>
-
-                <div className="space-y-3 mt-4">
-                  <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-700 flex items-start gap-3">
-                    <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-white">1. Institutional Verification</div>
-                      <div className="text-[11px] text-slate-400">Alumni credentials are verified by Alumni Relations before entering mentor discovery.</div>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-700 flex items-start gap-3">
-                    <Target className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-white">2. Explainable Career Matching</div>
-                      <div className="text-[11px] text-slate-400">Students receive transparent match scores across goals, skills, industry, and availability.</div>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-700 flex items-start gap-3">
-                    <Users className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-white">3. Protected Mentor Capacity</div>
-                      <div className="text-[11px] text-slate-400">Strict concurrent mentee limits, request throttling, and easy pause/decline controls.</div>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-700 flex items-start gap-3">
-                    <Calendar className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-white">4. Sessions, Goals & Feedback</div>
-                      <div className="text-[11px] text-slate-400">In-platform scheduling, goal tracking, and private messaging with zero contact exposure.</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-slate-700/80 flex items-center justify-between gap-3">
-                  <span className="text-[11px] text-slate-400">Already have an account?</span>
-                  <Link
-                    href="/login"
-                    className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
-                  >
-                    <span>Sign In</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
+    <div className="flex flex-col pb-20">
+      {/* HERO SECTION */}
+      <section className="pt-14 pb-12 sm:pt-20 sm:pb-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          {/* Top Pill Badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121612] border border-white/10 text-zinc-300 text-xs font-medium mb-6 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#C2F542]" />
+            <span>University-Verified Alumni Network &bull; Capacity Protected</span>
           </div>
-        </div>
-      </section>
 
-      {/* Featured Verified Mentors Preview */}
-      <section className="py-16 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10">
-            <div>
-              <span className="text-emerald-600 font-semibold text-xs uppercase tracking-wider">
-                Elite Alumni Community
-              </span>
-              <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
-                Featured Verified Mentors
-              </h2>
-              <p className="text-slate-500 text-sm mt-1 max-w-xl">
-                Real software architects, scientists, and executives from top technology companies.
-              </p>
+          {/* Display Headline */}
+          <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight leading-[1.08] text-white">
+            Level up with{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#D9FF70] to-[#B4EC2E]">
+              verified mentors
+            </span>
+          </h1>
+
+          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto mt-5">
+            Gain insights from vetted university alumni offering structured career mentorship.
+            Explainable matching, strict concurrent limits, and zero contact exposure.
+          </p>
+
+          {/* Hero Search Input Pill */}
+          <form
+            onSubmit={handleHeroSearch}
+            className="mt-8 max-w-md mx-auto flex items-center gap-2 p-1.5 rounded-2xl bg-[#121512]/90 border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.6)] focus-within:border-[#C2F542]/50 transition-colors"
+          >
+            <div className="pl-3 text-zinc-500">
+              <Search className="w-4 h-4" />
             </div>
-            <Link
-              href="/student/mentors"
-              className="mt-4 md:mt-0 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 hover:text-emerald-700"
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search skills, roles, or industry..."
+              className="flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none py-2 px-1"
+            />
+            <button
+              type="submit"
+              className="px-5 py-2.5 rounded-xl bg-[#C2F542] hover:bg-[#D5FF68] text-black font-semibold text-xs sm:text-sm shadow-lime-glow transition-all cursor-pointer"
             >
-              <span>Explore all 50+ alumni mentors</span>
-              <ArrowRight className="w-4 h-4" />
+              Search
+            </button>
+          </form>
+
+          {/* Quick Role Action Links */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs">
+            <Link
+              href="/register/student"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-medium transition-colors"
+            >
+              <span>Student Registration</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#C2F542]" />
+            </Link>
+            <Link
+              href="/register/alumni"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-medium transition-colors"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-[#C2F542]" />
+              <span>Alumni Verification Portal</span>
             </Link>
           </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {metrics?.featuredMentors?.slice(0, 3).map((mentor: any) => (
-              <div
-                key={mentor.id}
-                className="bg-slate-50 rounded-xl p-6 border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">
-                      <ShieldCheck className="w-3.5 h-3.5" /> Verified Alumnus
-                    </span>
-                    <span className="text-xs text-slate-500 font-medium">Class of '{mentor.graduationYear}</span>
+      {/* BENTO SHOWCASE GRID */}
+      <section className="py-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            {/* Left Bento Column */}
+            <div className="lg:col-span-6 flex flex-col gap-4">
+              {/* Top 2 Stat Cards */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-2xl bg-[#111411]/95 border border-white/10 p-6 flex flex-col justify-between min-h-[168px] hover:border-white/20 transition-colors">
+                  <div>
+                    <div className="text-3xl sm:text-4xl font-bold tracking-tight text-[#C2F542]">
+                      {metrics?.totalMentors || 52}+
+                    </div>
+                    <div className="text-xs font-medium text-zinc-400 mt-1">Verified Mentors</div>
                   </div>
-
-                  <h3 className="font-bold text-slate-900 text-lg">{mentor.fullName}</h3>
-                  <div className="flex items-center gap-1 text-slate-600 text-xs font-medium mt-1">
-                    <Briefcase className="w-3.5 h-3.5" />
-                    <span>{mentor.currentRole} at <strong className="text-slate-900">{mentor.currentCompany}</strong></span>
-                  </div>
-
-                  <p className="text-slate-600 text-xs mt-3 line-clamp-3 leading-relaxed">
-                    {mentor.bio}
+                  <p className="text-xs text-zinc-400 leading-relaxed mt-4">
+                    Institutional alumni vetted by Alumni Relations ready to guide your career.
                   </p>
-
-                  <div className="flex flex-wrap gap-1.5 mt-4">
-                    {mentor.skills?.slice(0, 4).map((s: string) => (
-                      <span key={s} className="px-2 py-0.5 bg-white border border-slate-200 text-slate-700 rounded text-[11px]">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-xs">
-                  <span className="text-slate-500">
-                    Capacity: <strong className="text-slate-800">{mentor.availableCapacity} slots left</strong>
-                  </span>
-                  <Link
-                    href={`/student/mentors/${mentor.id}`}
-                    className="font-semibold text-emerald-600 hover:text-emerald-700"
-                  >
-                    View Profile →
-                  </Link>
+                <div className="rounded-2xl bg-[#111411]/95 border border-white/10 p-6 flex flex-col justify-between min-h-[168px] hover:border-white/20 transition-colors">
+                  <div>
+                    <div className="text-3xl sm:text-4xl font-bold tracking-tight text-[#C2F542]">
+                      100%
+                    </div>
+                    <div className="text-xs font-medium text-zinc-400 mt-1">Privacy Protected</div>
+                  </div>
+                  <p className="text-xs text-zinc-400 leading-relaxed mt-4">
+                    Zero email or phone exposure enforced across every student-facing API endpoint.
+                  </p>
                 </div>
               </div>
-            ))}
+
+              {/* Wide Editorial Typography Card */}
+              <div className="rounded-2xl bg-[#111411]/95 border border-white/10 p-6 sm:p-8 flex-1 flex flex-col justify-between hover:border-[#C2F542]/30 transition-colors">
+                <div className="text-2xl sm:text-3xl font-bold uppercase tracking-tight leading-tight text-white">
+                  <span className="inline-flex items-center gap-2 flex-wrap">
+                    <span>UNLOCK</span>
+                    <span className="inline-flex items-center -space-x-2 align-middle mx-1">
+                      <span className="w-7 h-7 rounded-full bg-zinc-700 border border-[#111411] text-[10px] font-semibold text-white flex items-center justify-center">
+                        RM
+                      </span>
+                      <span className="w-7 h-7 rounded-full bg-zinc-600 border border-[#111411] text-[10px] font-semibold text-white flex items-center justify-center">
+                        AE
+                      </span>
+                      <span className="w-7 h-7 rounded-full bg-zinc-500 border border-[#111411] text-[10px] font-semibold text-white flex items-center justify-center">
+                        DK
+                      </span>
+                      <span className="w-7 h-7 rounded-full bg-[#C2F542] border border-[#111411] text-black flex items-center justify-center">
+                        <Plus className="w-3.5 h-3.5" />
+                      </span>
+                    </span>
+                    <span>YOUR</span>
+                  </span>
+                  <div className="mt-1 flex items-center gap-3 flex-wrap">
+                    <Link
+                      href="/register/student"
+                      className="inline-flex items-center justify-center w-14 h-7 rounded-full border border-white/25 hover:border-[#C2F542] hover:bg-[#C2F542]/10 text-[#C2F542] transition-colors"
+                      aria-label="Start mentorship registration"
+                    >
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <span>CAREER</span>
+                  </div>
+                  <div className="mt-1">POTENTIAL WITH US!</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Spotlight Card */}
+            <div className="lg:col-span-6 rounded-2xl bg-gradient-to-br from-[#2B302B] via-[#171B17] to-[#0D100D] border border-white/10 p-7 sm:p-9 relative overflow-hidden flex flex-col justify-between min-h-[340px]">
+              {/* Subtle geometric backdrop accent */}
+              <div
+                aria-hidden="true"
+                className="absolute -right-12 -bottom-12 w-72 h-72 rounded-full bg-gradient-to-tr from-[#C2F542]/15 via-white/5 to-transparent blur-2xl pointer-events-none"
+              />
+              <div
+                aria-hidden="true"
+                className="hidden sm:flex absolute right-8 bottom-8 w-44 h-44 rounded-2xl border border-white/10 bg-black/30 backdrop-blur-sm flex-col items-center justify-center p-4 text-center"
+              >
+                <div className="w-16 h-16 rounded-full bg-gradient-to-b from-zinc-400 to-zinc-700 border-2 border-[#C2F542]/60 flex items-center justify-center text-black font-bold text-xl mb-3 shadow-lg">
+                  5F
+                </div>
+                <div className="text-[11px] font-semibold text-white">Explainable Match Engine</div>
+                <div className="text-[10px] text-zinc-400 mt-1">Goals &bull; Skills &bull; Industry &bull; Role &bull; Slots</div>
+              </div>
+
+              <div className="relative z-10 max-w-xs">
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.12]">
+                  Book your first structured session
+                </h2>
+                <p className="text-xs sm:text-sm text-zinc-300 mt-4 leading-relaxed">
+                  Discover ranked alumni matches, submit capacity-safe requests, schedule UTC-normalized sessions, and track your goals in one place.
+                </p>
+              </div>
+
+              <div className="relative z-10 pt-8">
+                <Link
+                  href="/student/mentors"
+                  className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-black/60 hover:bg-[#C2F542] text-white hover:text-black border border-white/20 hover:border-[#C2F542] text-xs font-semibold transition-all"
+                >
+                  <span>Explore Mentors</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Architecture Highlights & Explainable Matching */}
-      <section className="py-16 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-emerald-600 font-semibold text-xs uppercase tracking-wider">
-              Engineering Architecture
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
-              Built for Security, Scalability, and Academic Integrity
-            </h2>
-            <p className="text-slate-600 text-sm mt-2">
-              Unlike superficial demo apps, this platform features atomic transactions, privacy serialization, and mathematical ranking.
-            </p>
+      {/* MENTORS SHOWCASE SECTION */}
+      <section className="pt-14 pb-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                Mentors
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+                Vetted alumni from leading engineering, AI, and finance organizations.
+              </p>
+            </div>
+
+            {/* Category Filter Tabs */}
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              {CATEGORY_TABS.map((tab, idx) => {
+                const active = activeCategory === tab.id;
+                return (
+                  <React.Fragment key={tab.id}>
+                    {idx > 0 && <span className="text-zinc-700 hidden sm:inline">&mdash;</span>}
+                    <button
+                      type="button"
+                      onClick={() => setActiveCategory(tab.id)}
+                      className={`px-3 py-1.5 rounded-full font-medium transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#C2F542] text-black font-semibold'
+                          : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  </React.Fragment>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
-                <Lock className="w-5 h-5" />
+          {/* 3-Column Editorial Mentor Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {visibleMentors.length > 0 ? (
+              visibleMentors.map((mentor: any, index: number) => {
+                const initials = (mentor.fullName || 'AM')
+                  .split(' ')
+                  .map((p: string) => p[0])
+                  .join('')
+                  .slice(0, 2)
+                  .toUpperCase();
+                return (
+                  <Link
+                    key={mentor.id}
+                    href={`/student/mentors/${mentor.id}`}
+                    className="group relative rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-[#252A25] via-[#151815] to-[#0B0D0B] min-h-[340px] p-5 flex flex-col justify-between hover:border-[#C2F542]/60 transition-all shadow-lg"
+                  >
+                    {/* Subtle monochrome editorial radial highlight */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(255,255,255,0.12),transparent_62%)] pointer-events-none"
+                    />
+
+                    {/* Top Pills */}
+                    <div className="relative z-10 flex items-center justify-between gap-2">
+                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[11px] font-medium text-zinc-200 truncate max-w-[70%]">
+                        {mentor.currentRole || 'Alumni Mentor'}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white shrink-0">
+                        <span>{mentor.availableCapacity ?? 0} slots</span>
+                        <span className="w-2 h-2 rounded-full bg-[#C2F542]" />
+                      </span>
+                    </div>
+
+                    {/* Center Monochrome Editorial Monogram */}
+                    <div className="relative z-10 my-auto flex flex-col items-center justify-center py-6">
+                      <div className="w-24 h-24 rounded-full bg-gradient-to-b from-zinc-400/25 to-zinc-800/60 border border-white/15 flex items-center justify-center text-3xl font-bold tracking-tight text-zinc-200 group-hover:scale-105 group-hover:border-[#C2F542]/50 transition-all shadow-inner">
+                        {initials}
+                      </div>
+                      <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+                        {(mentor.skills || []).slice(0, 3).map((s: string) => (
+                          <span
+                            key={s}
+                            className="px-2 py-0.5 rounded-md bg-black/40 border border-white/10 text-[10px] text-zinc-300"
+                          >
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Bottom Name + Lime Arrow CTA */}
+                    <div className="relative z-10 flex items-end justify-between gap-3 pt-3 border-t border-white/10">
+                      <div className="min-w-0">
+                        <h3 className="text-base font-semibold text-white truncate group-hover:text-[#C2F542] transition-colors">
+                          {mentor.fullName}
+                        </h3>
+                        <p className="text-xs text-zinc-400 truncate mt-0.5">
+                          {mentor.yearsOfExperience || (index + 5)} yrs exp &bull; {mentor.currentCompany || 'Verified Alumni'}
+                        </p>
+                      </div>
+                      <div className="w-9 h-9 rounded-full bg-[#C2F542] text-black flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-lime-glow">
+                        <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })
+            ) : (
+              [1, 2, 3].map((slot) => (
+                <div
+                  key={slot}
+                  className="rounded-2xl border border-white/10 bg-[#111411] min-h-[340px] p-5 animate-pulse flex flex-col justify-between"
+                >
+                  <div className="flex justify-between">
+                    <div className="h-6 w-28 rounded-full bg-white/10" />
+                    <div className="h-6 w-14 rounded-full bg-white/10" />
+                  </div>
+                  <div className="w-24 h-24 rounded-full bg-white/5 mx-auto" />
+                  <div className="h-10 w-full rounded-xl bg-white/5" />
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="mt-6 flex justify-end">
+            <Link
+              href="/student/mentors"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#C2F542] hover:text-[#D9FF70] transition-colors"
+            >
+              <Compass className="w-4 h-4" />
+              <span>Browse full verified directory ({metrics?.totalMentors || 52}+ mentors)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CORE ENGINEERING GUARANTEES */}
+      <section className="pt-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="rounded-2xl bg-[#111411]/95 border border-white/10 p-5 hover:border-white/20 transition-colors">
+              <div className="w-9 h-9 rounded-xl bg-[#C2F542]/10 border border-[#C2F542]/25 text-[#C2F542] flex items-center justify-center mb-3">
+                <Lock className="w-4 h-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-base mb-1">Zero Contact Leakage</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Centralized serialization ensures alumni email addresses and phone numbers are stripped from all student-facing API endpoints.
+              <h3 className="font-semibold text-white text-sm">Zero Contact Leakage</h3>
+              <p className="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                Centralized DTO serialization strips alumni emails and phone numbers from all student responses.
               </p>
             </div>
 
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
-                <Clock className="w-5 h-5" />
+            <div className="rounded-2xl bg-[#111411]/95 border border-white/10 p-5 hover:border-white/20 transition-colors">
+              <div className="w-9 h-9 rounded-xl bg-[#C2F542]/10 border border-[#C2F542]/25 text-[#C2F542] flex items-center justify-center mb-3">
+                <Clock className="w-4 h-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-base mb-1">Atomic Concurrency</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Mentor capacity limits are enforced atomically in MongoDB, eliminating race conditions under concurrent requests.
+              <h3 className="font-semibold text-white text-sm">Atomic Capacity</h3>
+              <p className="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                Conditional MongoDB atomic operations prevent concurrent acceptance race conditions.
               </p>
             </div>
 
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <div className="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
-                <Sparkles className="w-5 h-5" />
+            <div className="rounded-2xl bg-[#111411]/95 border border-white/10 p-5 hover:border-white/20 transition-colors">
+              <div className="w-9 h-9 rounded-xl bg-[#C2F542]/10 border border-[#C2F542]/25 text-[#C2F542] flex items-center justify-center mb-3">
+                <Sparkles className="w-4 h-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-base mb-1">Explainable Matching</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Multi-factor scoring algorithm weights career goals (30%), skills (25%), industry (20%), role (15%), and availability (10%).
+              <h3 className="font-semibold text-white text-sm">Explainable Ranking</h3>
+              <p className="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                Weighted 5-factor scoring explains why each mentor fits your career goals and skills.
               </p>
             </div>
 
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
-                <ShieldCheck className="w-5 h-5" />
+            <div className="rounded-2xl bg-[#111411]/95 border border-white/10 p-5 hover:border-white/20 transition-colors">
+              <div className="w-9 h-9 rounded-xl bg-[#C2F542]/10 border border-[#C2F542]/25 text-[#C2F542] flex items-center justify-center mb-3">
+                <Users className="w-4 h-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-base mb-1">Institutional Audit Trail</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Officer verification decisions, role promotions, and scheduled engagement audits are permanently tracked in audit logs.
+              <h3 className="font-semibold text-white text-sm">Officer Governance</h3>
+              <p className="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                Role-separated institutional verification, engagement health monitoring, and audit logs.
               </p>
             </div>
           </div>

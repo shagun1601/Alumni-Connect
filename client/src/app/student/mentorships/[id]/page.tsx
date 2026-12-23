@@ -221,8 +221,8 @@ export default function MentorshipWorkspacePage() {
 
   if (loading) {
     return (
-      <div className="max-w-6xl mx-auto px-4 py-12 text-center text-slate-500">
-        <Clock className="w-8 h-8 animate-spin mx-auto text-emerald-600 mb-3" />
+      <div className="max-w-6xl mx-auto px-4 py-12 text-center text-zinc-400">
+        <Clock className="w-8 h-8 animate-spin mx-auto text-[#C2F542] mb-3" />
         <p>Loading mentorship workspace...</p>
       </div>
     );
@@ -231,14 +231,14 @@ export default function MentorshipWorkspacePage() {
   if (error || !mentorship) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="bg-red-50 border border-red-200 text-red-700 p-6 rounded-xl flex items-start gap-4">
+        <div className="bg-rose-500/10 border border-rose-500/30 text-rose-300 p-6 rounded-xl flex items-start gap-4">
           <AlertCircle className="w-6 h-6 shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold text-lg">Unable to load mentorship</h3>
             <p className="text-sm mt-1">{error || 'Mentorship not found'}</p>
             <button
               onClick={() => router.push('/student/dashboard')}
-              className="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg text-sm hover:bg-red-700 font-medium"
+              className="mt-4 px-4 py-2 bg-rose-600 text-white rounded-lg text-sm hover:bg-rose-500 font-medium"
             >
               Back to Dashboard
             </button>
@@ -256,38 +256,38 @@ export default function MentorshipWorkspacePage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="flex items-center gap-2 mb-6 text-sm text-slate-500">
-        <Link href="/student/dashboard" className="flex items-center gap-1 hover:text-emerald-600">
+      <div className="flex items-center gap-2 mb-6 text-sm text-zinc-400">
+        <Link href="/student/dashboard" className="flex items-center gap-1 hover:text-[#D9FF70]">
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Link>
         <span>/</span>
-        <span className="font-medium text-slate-900">Mentorship Workspace</span>
+        <span className="font-medium text-white">Mentorship Workspace</span>
       </div>
 
       {/* Hero Banner with Privacy Assurance */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mb-8">
+      <div className="bg-[#111411] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-sm mb-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-600 to-emerald-800 text-white flex items-center justify-center font-bold text-2xl shadow-inner shrink-0">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#1B221B] to-[#0D100D] text-white flex items-center justify-center font-bold text-2xl shadow-inner shrink-0">
               {mentorName.charAt(0)}
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-bold text-slate-900">{mentorName}</h1>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 flex items-center gap-1">
+                <h1 className="text-2xl font-bold text-white">{mentorName}</h1>
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#C2F542]/15 text-[#C2F542] flex items-center gap-1">
                   <CheckCircle className="w-3.5 h-3.5" /> Verified Alumni
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/5 text-zinc-300">
                   {mentorship.status}
                 </span>
               </div>
-              <p className="text-slate-600 mt-1 flex items-center gap-2 text-sm">
-                <Briefcase className="w-4 h-4 text-slate-400" />
+              <p className="text-zinc-400 mt-1 flex items-center gap-2 text-sm">
+                <Briefcase className="w-4 h-4 text-zinc-500" />
                 {mentorProfile?.currentRole || 'Industry Professional'} {mentorProfile?.currentCompany ? `at ${mentorProfile.currentCompany}` : ''}
               </p>
               <div className="flex flex-wrap gap-2 mt-2">
                 {mentorSkills.slice(0, 4).map((skill, idx) => (
-                  <span key={idx} className="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded">
+                  <span key={idx} className="bg-white/5 text-zinc-300 text-xs px-2 py-0.5 rounded">
                     {skill}
                   </span>
                 ))}
@@ -295,17 +295,17 @@ export default function MentorshipWorkspacePage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <Shield className="w-5 h-5 text-emerald-600 shrink-0" />
-            <div className="text-xs text-slate-600">
-              <span className="font-semibold text-slate-800 block">Privacy-First Communication</span>
+          <div className="flex items-center gap-3 bg-[#090B09] p-4 rounded-xl border border-white/10">
+            <Shield className="w-5 h-5 text-[#C2F542] shrink-0" />
+            <div className="text-xs text-zinc-400">
+              <span className="font-semibold text-zinc-100 block">Privacy-First Communication</span>
               Direct communication is managed via platform messaging and scheduled sessions.
             </div>
           </div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-2 border-b border-slate-200 mt-8 -mb-2 overflow-x-auto">
+        <div className="flex items-center gap-2 border-b border-white/10 mt-8 -mb-2 overflow-x-auto">
           {[
             { id: 'overview', label: 'Overview', icon: Briefcase },
             { id: 'sessions', label: `Sessions (${sessions.length})`, icon: Calendar },
@@ -321,8 +321,8 @@ export default function MentorshipWorkspacePage() {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex items-center gap-2 px-4 py-3 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'border-emerald-600 text-emerald-600'
-                    : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'
+                    ? 'border-[#C2F542] text-[#C2F542]'
+                    : 'border-transparent text-zinc-400 hover:text-white hover:border-[#C2F542]/40'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -337,16 +337,16 @@ export default function MentorshipWorkspacePage() {
       {activeTab === 'overview' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="md:col-span-2 space-y-6">
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <Target className="w-5 h-5 text-emerald-600" /> Mentorship Goals at a Glance
+            <div className="bg-[#111411] p-6 rounded-xl border border-white/10 shadow-sm">
+              <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <Target className="w-5 h-5 text-[#C2F542]" /> Mentorship Goals at a Glance
               </h2>
               {goals.length === 0 ? (
-                <div className="text-center py-8 text-slate-500">
+                <div className="text-center py-8 text-zinc-400">
                   <p>No goals defined yet.</p>
                   <button
                     onClick={() => setActiveTab('goals')}
-                    className="mt-3 text-sm text-emerald-600 font-medium hover:underline inline-flex items-center gap-1"
+                    className="mt-3 text-sm text-[#C2F542] font-medium hover:underline inline-flex items-center gap-1"
                   >
                     <Plus className="w-4 h-4" /> Add your first goal
                   </button>
@@ -354,33 +354,33 @@ export default function MentorshipWorkspacePage() {
               ) : (
                 <div className="space-y-3">
                   {goals.slice(0, 3).map((g) => (
-                    <div key={g._id} className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                    <div key={g._id} className="p-4 bg-[#090B09] border border-white/10 rounded-lg">
                       <div className="flex justify-between items-start">
-                        <h4 className="font-semibold text-slate-900 text-sm">{g.title}</h4>
-                        <span className="text-xs px-2 py-0.5 rounded font-medium bg-slate-200 text-slate-700">
+                        <h4 className="font-semibold text-white text-sm">{g.title}</h4>
+                        <span className="text-xs px-2 py-0.5 rounded font-medium bg-white/10 text-zinc-300">
                           {g.status}
                         </span>
                       </div>
-                      {g.description && <p className="text-xs text-slate-600 mt-1">{g.description}</p>}
+                      {g.description && <p className="text-xs text-zinc-400 mt-1">{g.description}</p>}
                     </div>
                   ))}
                 </div>
               )}
             </div>
 
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-emerald-600" /> Next Upcoming Session
+            <div className="bg-[#111411] p-6 rounded-xl border border-white/10 shadow-sm">
+              <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <Calendar className="w-5 h-5 text-[#C2F542]" /> Next Upcoming Session
               </h2>
               {sessions.filter((s) => s.status === 'SCHEDULED' || s.status === 'RESCHEDULED').length === 0 ? (
-                <div className="text-center py-8 text-slate-500">
+                <div className="text-center py-8 text-zinc-400">
                   <p>No upcoming sessions scheduled.</p>
                   <button
                     onClick={() => {
                       setActiveTab('sessions');
                       setShowSessionForm(true);
                     }}
-                    className="mt-3 text-sm text-emerald-600 font-medium hover:underline inline-flex items-center gap-1"
+                    className="mt-3 text-sm text-[#C2F542] font-medium hover:underline inline-flex items-center gap-1"
                   >
                     <Plus className="w-4 h-4" /> Propose a session
                   </button>
@@ -391,14 +391,14 @@ export default function MentorshipWorkspacePage() {
                     .filter((s) => s.status === 'SCHEDULED' || s.status === 'RESCHEDULED')
                     .slice(0, 2)
                     .map((s) => (
-                      <div key={s._id} className="p-4 bg-emerald-50 border border-emerald-100 rounded-lg">
+                      <div key={s._id} className="p-4 bg-[#C2F542]/10 border border-[#C2F542]/20 rounded-lg">
                         <div className="flex justify-between items-start">
-                          <h4 className="font-semibold text-emerald-950 text-sm">{s.title}</h4>
-                          <span className="text-xs px-2 py-0.5 rounded font-medium bg-emerald-200 text-emerald-900">
+                          <h4 className="font-semibold text-zinc-100 text-sm">{s.title}</h4>
+                          <span className="text-xs px-2 py-0.5 rounded font-medium bg-[#C2F542]/25 text-[#D9FF70]">
                             {s.durationMinutes} mins
                           </span>
                         </div>
-                        <p className="text-xs text-emerald-700 mt-2 flex items-center gap-1">
+                        <p className="text-xs text-[#C2F542] mt-2 flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5" />
                           {new Date(s.scheduledAt).toLocaleString()}
                         </p>
@@ -407,7 +407,7 @@ export default function MentorshipWorkspacePage() {
                             href={s.meetingUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-3 inline-block text-xs font-semibold text-emerald-700 hover:underline"
+                            className="mt-3 inline-block text-xs font-semibold text-[#C2F542] hover:underline"
                           >
                             Open Meeting Link &rarr;
                           </a>
@@ -420,26 +420,26 @@ export default function MentorshipWorkspacePage() {
           </div>
 
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <h3 className="font-semibold text-slate-900 mb-3">Relationship Metadata</h3>
+            <div className="bg-[#111411] p-6 rounded-xl border border-white/10 shadow-sm">
+              <h3 className="font-semibold text-white mb-3">Relationship Metadata</h3>
               <dl className="space-y-3 text-sm">
                 <div>
-                  <dt className="text-xs text-slate-500">Started On</dt>
-                  <dd className="font-medium text-slate-800">
+                  <dt className="text-xs text-zinc-400">Started On</dt>
+                  <dd className="font-medium text-zinc-100">
                     {new Date(mentorship.startDate).toLocaleDateString()}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-500">Completed Sessions</dt>
-                  <dd className="font-medium text-slate-800">{completedSessionsCount}</dd>
+                  <dt className="text-xs text-zinc-400">Completed Sessions</dt>
+                  <dd className="font-medium text-zinc-100">{completedSessionsCount}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-500">Engagement Health</dt>
-                  <dd className="font-medium text-slate-800">{mentorship.engagementHealth || 'HEALTHY'}</dd>
+                  <dt className="text-xs text-zinc-400">Engagement Health</dt>
+                  <dd className="font-medium text-zinc-100">{mentorship.engagementHealth || 'HEALTHY'}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-500">Mentorship Status</dt>
-                  <dd className="font-medium text-slate-800">{mentorship.status}</dd>
+                  <dt className="text-xs text-zinc-400">Mentorship Status</dt>
+                  <dd className="font-medium text-zinc-100">{mentorship.status}</dd>
                 </div>
               </dl>
             </div>
@@ -451,21 +451,21 @@ export default function MentorshipWorkspacePage() {
       {activeTab === 'sessions' && (
         <div className="space-y-6">
           <div className="flex justify-between items-center">
-            <h2 className="text-xl font-bold text-slate-900">Mentorship Sessions</h2>
+            <h2 className="text-xl font-bold text-white">Mentorship Sessions</h2>
             <button
               onClick={() => setShowSessionForm(!showSessionForm)}
-              className="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 flex items-center gap-2"
+              className="bg-[#C2F542] text-black px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#D5FF68] flex items-center gap-2"
             >
               <Plus className="w-4 h-4" /> {showSessionForm ? 'Cancel' : 'Schedule Session'}
             </button>
           </div>
 
           {showSessionForm && (
-            <form onSubmit={handleCreateSession} className="bg-white p-6 rounded-xl border border-emerald-200 shadow-sm space-y-4">
-              <h3 className="font-semibold text-slate-900">Schedule New Session</h3>
+            <form onSubmit={handleCreateSession} className="bg-[#111411] p-6 rounded-xl border border-[#C2F542]/25 shadow-sm space-y-4">
+              <h3 className="font-semibold text-white">Schedule New Session</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Session Title *</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1">Session Title *</label>
                   <input
                     type="text"
                     required
@@ -476,7 +476,7 @@ export default function MentorshipWorkspacePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Date & Time *</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1">Date & Time *</label>
                   <input
                     type="datetime-local"
                     required
@@ -486,7 +486,7 @@ export default function MentorshipWorkspacePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Duration (Minutes)</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1">Duration (Minutes)</label>
                   <select
                     value={sessionDuration}
                     onChange={(e) => setSessionDuration(e.target.value)}
@@ -498,7 +498,7 @@ export default function MentorshipWorkspacePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Meeting Link (Google Meet/Zoom)</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1">Meeting Link (Google Meet/Zoom)</label>
                   <input
                     type="url"
                     value={sessionUrl}
@@ -509,7 +509,7 @@ export default function MentorshipWorkspacePage() {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Session Goals / Agenda</label>
+                <label className="block text-xs font-medium text-zinc-300 mb-1">Session Goals / Agenda</label>
                 <textarea
                   rows={2}
                   value={sessionAgenda}
@@ -520,7 +520,7 @@ export default function MentorshipWorkspacePage() {
               </div>
               <button
                 type="submit"
-                className="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-emerald-700"
+                className="bg-[#C2F542] text-black px-5 py-2 rounded-lg text-sm font-semibold hover:bg-[#D5FF68]"
               >
                 Confirm Booking
               </button>
@@ -528,29 +528,29 @@ export default function MentorshipWorkspacePage() {
           )}
 
           {sessions.length === 0 ? (
-            <div className="bg-white p-12 text-center rounded-xl border border-slate-200 text-slate-500">
-              <Calendar className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+            <div className="bg-[#111411] p-12 text-center rounded-xl border border-white/10 text-zinc-400">
+              <Calendar className="w-12 h-12 text-zinc-600 mx-auto mb-3" />
               <p>No sessions recorded for this mentorship.</p>
             </div>
           ) : (
             <div className="space-y-4">
               {sessions.map((sess) => (
-                <div key={sess._id} className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div key={sess._id} className="bg-[#111411] p-6 rounded-xl border border-white/10 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h4 className="font-semibold text-slate-900">{sess.title}</h4>
+                      <h4 className="font-semibold text-white">{sess.title}</h4>
                       <span className={`text-xs px-2 py-0.5 rounded font-semibold ${
                         sess.status === 'COMPLETED'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-[#C2F542]/15 text-[#C2F542]'
                           : sess.status === 'CANCELLED'
-                          ? 'bg-rose-100 text-rose-800'
-                          : 'bg-blue-100 text-blue-800'
+                          ? 'bg-rose-500/15 text-rose-300'
+                          : 'bg-sky-500/15 text-sky-300'
                       }`}>
                         {sess.status}
                       </span>
                     </div>
-                    {sess.agenda && <p className="text-sm text-slate-600 mt-1">{sess.agenda}</p>}
-                    <p className="text-xs text-slate-500 mt-2 flex items-center gap-2">
+                    {sess.agenda && <p className="text-sm text-zinc-400 mt-1">{sess.agenda}</p>}
+                    <p className="text-xs text-zinc-400 mt-2 flex items-center gap-2">
                       <Clock className="w-3.5 h-3.5" />
                       {new Date(sess.scheduledAt).toLocaleString()} ({sess.durationMinutes} mins)
                     </p>
@@ -561,7 +561,7 @@ export default function MentorshipWorkspacePage() {
                       href={sess.meetingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-sm font-medium rounded-lg text-center"
+                      className="px-4 py-2 bg-[#C2F542]/10 text-[#C2F542] hover:bg-[#C2F542]/25 text-sm font-medium rounded-lg text-center"
                     >
                       Join Meeting
                     </a>
@@ -577,20 +577,20 @@ export default function MentorshipWorkspacePage() {
       {activeTab === 'goals' && (
         <div className="space-y-6">
           <div className="flex justify-between items-center">
-            <h2 className="text-xl font-bold text-slate-900">Career Goals & Action Items</h2>
+            <h2 className="text-xl font-bold text-white">Career Goals & Action Items</h2>
             <button
               onClick={() => setShowGoalForm(!showGoalForm)}
-              className="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 flex items-center gap-2"
+              className="bg-[#C2F542] text-black px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#D5FF68] flex items-center gap-2"
             >
               <Plus className="w-4 h-4" /> {showGoalForm ? 'Cancel' : 'Add New Goal'}
             </button>
           </div>
 
           {showGoalForm && (
-            <form onSubmit={handleCreateGoal} className="bg-white p-6 rounded-xl border border-emerald-200 shadow-sm space-y-4">
-              <h3 className="font-semibold text-slate-900">Create Mentorship Goal</h3>
+            <form onSubmit={handleCreateGoal} className="bg-[#111411] p-6 rounded-xl border border-[#C2F542]/25 shadow-sm space-y-4">
+              <h3 className="font-semibold text-white">Create Mentorship Goal</h3>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Goal Title *</label>
+                <label className="block text-xs font-medium text-zinc-300 mb-1">Goal Title *</label>
                 <input
                   type="text"
                   required
@@ -602,7 +602,7 @@ export default function MentorshipWorkspacePage() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Target Date</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1">Target Date</label>
                   <input
                     type="date"
                     value={goalTargetDate}
@@ -611,7 +611,7 @@ export default function MentorshipWorkspacePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Description / Context</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1">Description / Context</label>
                   <input
                     type="text"
                     value={goalDesc}
@@ -623,7 +623,7 @@ export default function MentorshipWorkspacePage() {
               </div>
               <button
                 type="submit"
-                className="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-emerald-700"
+                className="bg-[#C2F542] text-black px-5 py-2 rounded-lg text-sm font-semibold hover:bg-[#D5FF68]"
               >
                 Save Goal
               </button>
@@ -631,45 +631,45 @@ export default function MentorshipWorkspacePage() {
           )}
 
           {goals.length === 0 ? (
-            <div className="bg-white p-12 text-center rounded-xl border border-slate-200 text-slate-500">
-              <Target className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+            <div className="bg-[#111411] p-12 text-center rounded-xl border border-white/10 text-zinc-400">
+              <Target className="w-12 h-12 text-zinc-600 mx-auto mb-3" />
               <p>No career goals created yet. Work with your mentor to define key milestones.</p>
             </div>
           ) : (
             <div className="space-y-4">
               {goals.map((g) => (
-                <div key={g._id} className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <div key={g._id} className="bg-[#111411] p-6 rounded-xl border border-white/10 shadow-sm">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-base">{g.title}</h4>
-                      {g.description && <p className="text-sm text-slate-600 mt-1">{g.description}</p>}
+                      <h4 className="font-semibold text-white text-base">{g.title}</h4>
+                      {g.description && <p className="text-sm text-zinc-400 mt-1">{g.description}</p>}
                       {g.targetDate && (
-                        <p className="text-xs text-slate-400 mt-2">
+                        <p className="text-xs text-zinc-500 mt-2">
                           Target Completion: {new Date(g.targetDate).toLocaleDateString()}
                         </p>
                       )}
                     </div>
-                    <span className="text-xs px-2.5 py-1 rounded-full font-medium bg-slate-100 text-slate-700">
+                    <span className="text-xs px-2.5 py-1 rounded-full font-medium bg-white/5 text-zinc-300">
                       {g.status}
                     </span>
                   </div>
 
                   {g.actionItems && g.actionItems.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-slate-100">
-                      <h5 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                    <div className="mt-4 pt-4 border-t border-white/10">
+                      <h5 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">
                         Action Items
                       </h5>
                       <div className="space-y-2">
                         {g.actionItems.map((item) => {
                           const isCompleted = item.status === 'COMPLETED';
                           return (
-                            <div key={item._id} className="flex items-center gap-2 text-sm text-slate-700">
+                            <div key={item._id} className="flex items-center gap-2 text-sm text-zinc-300">
                               {isCompleted ? (
-                                <CheckSquare className="w-4 h-4 text-emerald-600" />
+                                <CheckSquare className="w-4 h-4 text-[#C2F542]" />
                               ) : (
-                                <Square className="w-4 h-4 text-slate-400" />
+                                <Square className="w-4 h-4 text-zinc-500" />
                               )}
-                              <span className={isCompleted ? 'line-through text-slate-400' : ''}>
+                              <span className={isCompleted ? 'line-through text-zinc-500' : ''}>
                                 {item.title}
                               </span>
                             </div>
@@ -687,23 +687,23 @@ export default function MentorshipWorkspacePage() {
 
       {/* 4. MESSAGES TAB */}
       {activeTab === 'messages' && (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[600px]">
-          <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div className="bg-[#111411] rounded-xl border border-white/10 shadow-sm overflow-hidden flex flex-col h-[600px]">
+          <div className="p-4 border-b border-white/10 bg-[#090B09] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+              <div className="w-8 h-8 rounded-full bg-[#C2F542] text-black flex items-center justify-center font-bold text-sm">
                 {mentorName.charAt(0)}
               </div>
               <div>
-                <h4 className="font-semibold text-slate-900 text-sm">{mentorName}</h4>
-                <p className="text-xs text-slate-500">Mentorship Conversation</p>
+                <h4 className="font-semibold text-white text-sm">{mentorName}</h4>
+                <p className="text-xs text-zinc-400">Mentorship Conversation</p>
               </div>
             </div>
           </div>
 
           <div className="flex-1 p-4 overflow-y-auto space-y-4">
             {messages.length === 0 ? (
-              <div className="text-center py-16 text-slate-400">
-                <MessageSquare className="w-10 h-10 mx-auto mb-2 text-slate-300" />
+              <div className="text-center py-16 text-zinc-500">
+                <MessageSquare className="w-10 h-10 mx-auto mb-2 text-zinc-600" />
                 <p className="text-sm">No messages yet. Send a greeting to start your conversation!</p>
               </div>
             ) : (
@@ -714,12 +714,12 @@ export default function MentorshipWorkspacePage() {
                     <div
                       className={`max-w-md rounded-2xl px-4 py-2.5 text-sm ${
                         isMine
-                          ? 'bg-emerald-600 text-white rounded-br-none'
-                          : 'bg-slate-100 text-slate-900 rounded-bl-none'
+                          ? 'bg-[#C2F542] text-black rounded-br-none'
+                          : 'bg-white/5 text-white rounded-bl-none'
                       }`}
                     >
                       <p>{m.content}</p>
-                      <span className={`block text-[10px] mt-1 ${isMine ? 'text-emerald-100' : 'text-slate-400'}`}>
+                      <span className={`block text-[10px] mt-1 ${isMine ? 'text-black/65' : 'text-zinc-500'}`}>
                         {new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
@@ -729,18 +729,18 @@ export default function MentorshipWorkspacePage() {
             )}
           </div>
 
-          <form onSubmit={handleSendMessage} className="p-4 border-t border-slate-200 flex gap-2">
+          <form onSubmit={handleSendMessage} className="p-4 border-t border-white/10 flex gap-2">
             <input
               type="text"
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               placeholder="Type your message..."
-              className="flex-1 px-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="flex-1 px-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#C2F542] focus:border-[#C2F542]"
             />
             <button
               type="submit"
               disabled={sendingMsg || !newMessage.trim()}
-              className="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 disabled:opacity-50 flex items-center gap-1"
+              className="bg-[#C2F542] text-black px-5 py-2 rounded-lg text-sm font-medium hover:bg-[#D5FF68] disabled:opacity-50 flex items-center gap-1"
             >
               <Send className="w-4 h-4" /> Send
             </button>
@@ -750,17 +750,17 @@ export default function MentorshipWorkspacePage() {
 
       {/* 5. FEEDBACK TAB */}
       {activeTab === 'feedback' && (
-        <div className="max-w-2xl bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+        <div className="max-w-2xl bg-[#111411] p-6 rounded-xl border border-white/10 shadow-sm space-y-6">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">Mentorship Feedback</h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <h2 className="text-xl font-bold text-white">Mentorship Feedback</h2>
+            <p className="text-sm text-zinc-400 mt-1">
               Share constructive feedback regarding your mentoring relationship. Your feedback helps us maintain high quality guidance.
             </p>
           </div>
 
           {feedbackSuccess ? (
-            <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0" />
+            <div className="p-4 bg-[#C2F542]/10 border border-[#C2F542]/25 text-[#C2F542] rounded-lg flex items-center gap-2">
+              <CheckCircle className="w-5 h-5 text-[#C2F542] shrink-0" />
               <span>Thank you! Your feedback has been recorded.</span>
             </div>
           ) : (
@@ -772,7 +772,7 @@ export default function MentorshipWorkspacePage() {
                 { label: 'Goal Progress Impact', val: goalProgressRating, setter: setGoalProgressRating },
               ].map((dim) => (
                 <div key={dim.label}>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">{dim.label} (1 to 5 Stars)</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">{dim.label} (1 to 5 Stars)</label>
                   <div className="flex gap-1.5">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
@@ -782,7 +782,7 @@ export default function MentorshipWorkspacePage() {
                         className="p-1 text-yellow-400 hover:scale-110 transition-transform"
                       >
                         <Star
-                          className={`w-6 h-6 ${star <= dim.val ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300'}`}
+                          className={`w-6 h-6 ${star <= dim.val ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-600'}`}
                         />
                       </button>
                     ))}
@@ -791,7 +791,7 @@ export default function MentorshipWorkspacePage() {
               ))}
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-zinc-300 mb-1">
                   Comments & Impact (Optional)
                 </label>
                 <textarea
@@ -805,7 +805,7 @@ export default function MentorshipWorkspacePage() {
 
               <button
                 type="submit"
-                className="bg-emerald-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-emerald-700"
+                className="bg-[#C2F542] text-black px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#D5FF68]"
               >
                 Submit Feedback
               </button>

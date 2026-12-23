@@ -42,31 +42,31 @@ export default function StudentDashboardPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-6 sm:p-8 text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border border-slate-700">
+      <div className="bg-gradient-to-br from-[#1A1F1A] via-[#111411] to-[#0B0D0B] rounded-2xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border border-white/10">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C2F542]/10 border border-[#C2F542]/25 text-[#C2F542] text-xs font-semibold mb-3">
             <CheckCircle className="w-3.5 h-3.5" />
             <span>Student Career Workspace</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
             Welcome back, {user?.fullName || 'Student'}!
           </h1>
-          <p className="text-slate-300 text-xs sm:text-sm mt-1">
-            {profile?.degree || 'Computer Science'} • {profile?.department || 'Engineering'}
+          <p className="text-zinc-400 text-xs sm:text-sm mt-1">
+            {profile?.degree || 'Computer Science'} &bull; {profile?.department || 'Engineering'}
           </p>
         </div>
 
-        <div className="flex gap-2.5">
+        <div className="flex flex-wrap gap-2.5">
           <Link
             href="/student/matches"
-            className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-[#C2F542] hover:bg-[#D5FF68] text-black text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-lime-glow transition-all"
           >
             <Sparkles className="w-4 h-4" />
             <span>View Smart Matches</span>
           </Link>
           <Link
             href="/student/mentors"
-            className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 text-xs sm:text-sm font-medium transition-colors"
           >
             Browse Directory
           </Link>
@@ -74,47 +74,47 @@ export default function StudentDashboardPage() {
       </div>
 
       {/* Metrics & Status Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-[#111411]/95 p-6 rounded-2xl border border-white/10 flex items-center justify-between hover:border-white/20 transition-colors">
           <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+            <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider block">
               Active Mentorships
             </span>
-            <span className="text-2xl font-bold text-slate-900 mt-1 block">
+            <span className="text-3xl font-bold text-[#C2F542] mt-1 block">
               {mentorships.length}
             </span>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+          <div className="w-11 h-11 rounded-xl bg-[#C2F542]/10 border border-[#C2F542]/20 text-[#C2F542] flex items-center justify-center">
             <CheckCircle className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div className="bg-[#111411]/95 p-6 rounded-2xl border border-white/10 flex items-center justify-between hover:border-white/20 transition-colors">
           <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+            <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider block">
               Pending Requests
             </span>
-            <span className="text-2xl font-bold text-slate-900 mt-1 block">
+            <span className="text-3xl font-bold text-white mt-1 block">
               {requests.length}
             </span>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+          <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
             <Clock className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div className="bg-[#111411]/95 p-6 rounded-2xl border border-white/10 flex items-center justify-between hover:border-white/20 transition-colors">
           <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+            <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider block">
               Career Profile Status
             </span>
-            <span className="text-xs font-bold text-emerald-600 mt-1 block flex items-center gap-1">
-              <CheckCircle className="w-3.5 h-3.5" /> 100% Completed
+            <span className="text-xs font-semibold text-[#C2F542] mt-2 flex items-center gap-1.5">
+              <CheckCircle className="w-3.5 h-3.5" /> Profile Active
             </span>
           </div>
           <Link
             href="/student/profile"
-            className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 px-3 py-1.5 rounded bg-emerald-50 border border-emerald-200"
+            className="text-xs font-semibold text-white hover:text-black hover:bg-[#C2F542] px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 transition-colors"
           >
             Edit Profile
           </Link>
@@ -124,23 +124,23 @@ export default function StudentDashboardPage() {
       {/* Active Mentorships Section */}
       <div className="space-y-4">
         <div className="flex justify-between items-center">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <span>Your Active Mentorships</span>
           </h2>
         </div>
 
         {mentorships.length === 0 ? (
-          <div className="bg-white rounded-xl p-8 border border-slate-200 text-center space-y-3">
-            <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+          <div className="bg-[#111411]/95 rounded-2xl p-10 border border-white/10 text-center space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 text-[#C2F542] mx-auto flex items-center justify-center">
               <Compass className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-slate-900 text-base">No active mentorship yet</h3>
-            <p className="text-slate-500 text-xs max-w-md mx-auto">
+            <h3 className="font-bold text-white text-base">No active mentorship yet</h3>
+            <p className="text-zinc-400 text-xs max-w-md mx-auto">
               Discover verified alumni in your target industry and request a mentorship to start scheduling sessions and tracking goals.
             </p>
             <Link
               href="/student/matches"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#C2F542] text-black text-xs font-semibold hover:bg-[#D5FF68] shadow-lime-glow transition-all"
             >
               <span>Explore Recommended Matches</span>
               <ArrowRight className="w-4 h-4" />
@@ -151,44 +151,44 @@ export default function StudentDashboardPage() {
             {mentorships.map((m) => {
               const mentor = m.mentorProfileId;
               return (
-                <div key={m._id} className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div key={m._id} className="bg-[#111411]/95 rounded-2xl p-6 border border-white/10 flex flex-col justify-between hover:border-white/20 transition-colors">
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold flex items-center gap-1">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#C2F542]/10 border border-[#C2F542]/25 text-[#C2F542] text-[11px] font-semibold flex items-center gap-1">
                         <CheckCircle className="w-3.5 h-3.5" /> Active Mentorship
                       </span>
-                      <span className="text-xs text-slate-400 font-medium">
-                        Health: <strong className="text-emerald-700">{m.engagementHealth}</strong>
+                      <span className="text-xs text-zinc-400 font-medium">
+                        Health: <strong className="text-[#C2F542]">{m.engagementHealth}</strong>
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-slate-900 text-lg">{mentor?.fullName || 'Verified Alumnus'}</h3>
-                    <p className="text-xs text-slate-600 font-medium">
-                      {mentor?.currentRole} at <strong className="text-slate-900">{mentor?.currentCompany}</strong>
+                    <h3 className="font-bold text-white text-lg">{mentor?.fullName || 'Verified Alumnus'}</h3>
+                    <p className="text-xs text-zinc-400 font-medium mt-0.5">
+                      {mentor?.currentRole} at <strong className="text-zinc-200">{mentor?.currentCompany}</strong>
                     </p>
-                    <p className="text-xs text-slate-500 mt-2 line-clamp-2">
+                    <p className="text-xs text-zinc-500 mt-2 line-clamp-2">
                       {mentor?.bio}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs">
+                  <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2 text-xs">
                     <Link
                       href={`/student/sessions`}
-                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-medium flex items-center gap-1.5 transition-colors"
                     >
                       <Calendar className="w-3.5 h-3.5" />
                       <span>Sessions</span>
                     </Link>
                     <Link
                       href={`/student/goals`}
-                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-medium flex items-center gap-1.5 transition-colors"
                     >
                       <Target className="w-3.5 h-3.5" />
                       <span>Goals</span>
                     </Link>
                     <Link
                       href={`/student/messages`}
-                      className="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-medium flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-xl bg-[#C2F542]/10 hover:bg-[#C2F542]/20 border border-[#C2F542]/25 text-[#C2F542] font-medium flex items-center gap-1.5 transition-colors"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Chat</span>
@@ -205,17 +205,17 @@ export default function StudentDashboardPage() {
       <div className="space-y-4">
         <div className="flex justify-between items-center">
           <div>
-            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-emerald-600" />
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-[#C2F542]" />
               <span>Smart Match Recommendations</span>
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-zinc-400 mt-0.5">
               Ranked automatically using multi-factor career goal alignment
             </p>
           </div>
           <Link
             href="/student/matches"
-            className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
+            className="text-xs font-semibold text-[#C2F542] hover:text-[#D9FF70] flex items-center gap-1"
           >
             <span>View All Matches</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -224,36 +224,36 @@ export default function StudentDashboardPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {recommendations.map((item) => (
-            <div key={item.mentor.id} className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div key={item.mentor.id} className="bg-[#111411]/95 rounded-2xl p-5 border border-white/10 flex flex-col justify-between hover:border-[#C2F542]/40 transition-colors">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-bold">
+                  <span className="px-2.5 py-0.5 bg-[#C2F542] text-black rounded-full text-xs font-bold">
                     {item.score}% Match
                   </span>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[11px] text-zinc-400">
                     {item.mentor.availableCapacity} spots free
                   </span>
                 </div>
 
-                <h3 className="font-bold text-slate-900 text-base">{item.mentor.fullName}</h3>
-                <p className="text-xs text-slate-600 font-medium">
+                <h3 className="font-bold text-white text-base">{item.mentor.fullName}</h3>
+                <p className="text-xs text-zinc-400 font-medium mt-0.5">
                   {item.mentor.currentRole} at {item.mentor.currentCompany}
                 </p>
 
-                <p className="text-xs text-emerald-800 bg-emerald-50/70 p-2 rounded-lg border border-emerald-100 mt-3 leading-relaxed">
-                  "{item.explanation}"
+                <p className="text-xs text-zinc-300 bg-white/5 p-2.5 rounded-xl border border-white/10 mt-3 leading-relaxed">
+                  &ldquo;{item.explanation}&rdquo;
                 </p>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-500 font-medium">
+              <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                <span className="text-zinc-500 font-medium">
                   {item.mentor.industry}
                 </span>
                 <Link
                   href={`/student/mentors/${item.mentor.id}`}
-                  className="font-semibold text-emerald-600 hover:text-emerald-700"
+                  className="font-semibold text-[#C2F542] hover:text-[#D9FF70]"
                 >
-                  View & Request →
+                  View & Request &rarr;
                 </Link>
               </div>
             </div>

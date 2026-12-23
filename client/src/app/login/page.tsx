@@ -1,11 +1,10 @@
-
 'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { GraduationCap, Lock, Mail, ArrowRight, AlertCircle } from 'lucide-react';
+import { Lock, Mail, ArrowRight, AlertCircle } from 'lucide-react';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -40,32 +39,34 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+    <div className="min-h-[82vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-7 bg-[#111411]/95 p-8 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.7)] border border-white/10 backdrop-blur-md">
         <div className="text-center">
-          <div className="mx-auto w-12 h-12 rounded-xl bg-emerald-600 flex items-center justify-center text-white mb-3 shadow-sm">
-            <GraduationCap className="w-7 h-7" />
+          <div className="mx-auto w-12 h-12 rounded-xl bg-[#171C17] border border-white/10 flex items-center justify-center mb-4">
+            <svg className="w-6 h-6 text-[#C2F542]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12L4 5.5V18.5L12 12ZM12 12L20 5.5V18.5L12 12Z" />
+            </svg>
           </div>
-          <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Sign in to AlumniConnect</h2>
-          <p className="text-xs text-slate-500 mt-1">
-            Access your university student or alumni mentor workspace
+          <h2 className="text-2xl font-bold text-white tracking-tight">Sign in to AlumniConnect</h2>
+          <p className="text-xs text-zinc-400 mt-1.5">
+            Access your university student, mentor, or officer workspace
           </p>
         </div>
 
         {error && (
-          <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg flex items-center gap-2 text-rose-700 text-xs">
-            <AlertCircle className="w-4 h-4 shrink-0" />
+          <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-center gap-2 text-rose-300 text-xs">
+            <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-zinc-300 mb-1.5">
               Institutional Email
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
                 <Mail className="w-4 h-4" />
               </div>
               <input
@@ -74,17 +75,17 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@university.edu"
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                className="w-full pl-10 pr-3 py-2.5 text-sm rounded-xl bg-[#090B09] border border-white/15 text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#C2F542] transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-zinc-300 mb-1.5">
               Password
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
                 <Lock className="w-4 h-4" />
               </div>
               <input
@@ -93,7 +94,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                className="w-full pl-10 pr-3 py-2.5 text-sm rounded-xl bg-[#090B09] border border-white/15 text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#C2F542] transition-colors"
               />
             </div>
           </div>
@@ -101,23 +102,23 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-lg text-sm shadow transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-2.5 px-4 bg-[#C2F542] hover:bg-[#D5FF68] text-black font-semibold rounded-xl text-sm shadow-lime-glow transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             <span>{loading ? 'Authenticating...' : 'Sign In'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>
 
-        <div className="text-center text-xs text-slate-500 pt-4 border-t border-slate-100 space-y-1">
+        <div className="text-center text-xs text-zinc-500 pt-4 border-t border-white/10 space-y-1.5">
           <p>
             Need a student account?{' '}
-            <Link href="/register/student" className="text-emerald-600 font-semibold hover:underline">
+            <Link href="/register/student" className="text-[#C2F542] font-medium hover:underline">
               Register as Student
             </Link>
           </p>
           <p>
             Alumni wishing to mentor?{' '}
-            <Link href="/register/alumni" className="text-emerald-600 font-semibold hover:underline">
+            <Link href="/register/alumni" className="text-[#C2F542] font-medium hover:underline">
               Submit Alumni Verification
             </Link>
           </p>

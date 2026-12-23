@@ -74,32 +74,32 @@ export default function StudentMatchesPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold mb-2">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C2F542]/10 border border-[#C2F542]/25 text-[#C2F542] text-xs font-semibold mb-3">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Explainable Matching Engine</span>
         </div>
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-3xl font-bold text-white tracking-tight">
           Personalized Mentor Recommendations
         </h1>
-        <p className="text-slate-500 text-sm mt-1 max-w-2xl">
+        <p className="text-zinc-400 text-sm mt-1 max-w-2xl">
           Mentors ranked mathematically according to career goal alignment (30%), skill overlap (25%), industry (20%), target role (15%), and availability (10%).
         </p>
       </div>
 
       {loading ? (
-        <div className="py-20 text-center text-slate-400 text-sm">
+        <div className="py-20 text-center text-zinc-500 text-sm">
           Computing multi-factor career matches...
         </div>
       ) : recommendations.length === 0 ? (
-        <div className="bg-white p-12 rounded-xl text-center border border-slate-200 space-y-3">
-          <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+        <div className="bg-[#111411]/95 p-12 rounded-2xl text-center border border-white/10 space-y-3">
+          <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 text-[#C2F542] mx-auto flex items-center justify-center">
             <Sparkles className="w-6 h-6" />
           </div>
-          <h3 className="font-bold text-slate-900 text-base">No matches found</h3>
-          <p className="text-slate-500 text-xs">Ensure your career profile has target industries and skills filled out.</p>
+          <h3 className="font-bold text-white text-base">No matches found</h3>
+          <p className="text-zinc-400 text-xs">Ensure your career profile has target industries and skills filled out.</p>
           <Link
             href="/student/profile"
-            className="inline-block px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold"
+            className="inline-block px-5 py-2.5 bg-[#C2F542] text-black rounded-xl text-xs font-semibold shadow-lime-glow"
           >
             Update Career Profile
           </Link>
@@ -109,48 +109,48 @@ export default function StudentMatchesPage() {
           {recommendations.map((item, index) => (
             <div
               key={item.mentor.id}
-              className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow"
+              className="bg-[#111411]/95 rounded-2xl border border-white/10 p-6 shadow-lg hover:border-[#C2F542]/40 transition-all"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 {/* Left: Mentor Details */}
                 <div className="lg:col-span-7 space-y-3">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 bg-slate-900 text-white text-[11px] font-bold rounded">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-0.5 bg-[#C2F542] text-black text-[11px] font-bold rounded-full">
                       Rank #{index + 1}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Verified Alumnus
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#C2F542] bg-[#C2F542]/10 px-2.5 py-0.5 rounded-full border border-[#C2F542]/25">
+                      <ShieldCheck className="w-3.5 h-3.5" /> Verified Alumnus
                     </span>
-                    <span className="text-xs text-slate-400">Class of '{item.mentor.graduationYear}</span>
+                    <span className="text-xs text-zinc-500">Class of &apos;{item.mentor.graduationYear}</span>
                   </div>
 
-                  <h3 className="font-bold text-slate-900 text-xl">{item.mentor.fullName}</h3>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <Briefcase className="w-3.5 h-3.5 text-slate-400" />
-                    <span>{item.mentor.currentRole} at {item.mentor.currentCompany}</span>
-                    <span className="text-slate-300">•</span>
-                    <span className="text-slate-500">{item.mentor.industry} ({item.mentor.yearsOfExperience} yrs)</span>
+                  <h3 className="font-bold text-white text-xl">{item.mentor.fullName}</h3>
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-300">
+                    <Briefcase className="w-3.5 h-3.5 text-zinc-500" />
+                    <span>{item.mentor.currentRole} at <strong className="text-white">{item.mentor.currentCompany}</strong></span>
+                    <span className="text-zinc-600">&bull;</span>
+                    <span className="text-zinc-400">{item.mentor.industry} ({item.mentor.yearsOfExperience} yrs)</span>
                   </div>
 
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-zinc-400 leading-relaxed">
                     {item.mentor.bio}
                   </p>
 
                   {/* Explainable match statement */}
-                  <div className="p-3 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs text-emerald-950 font-medium leading-relaxed">
-                    <strong className="block text-emerald-800 font-bold mb-0.5">Why this mentor matched your profile:</strong>
+                  <div className="p-3.5 bg-[#090B09] border border-[#C2F542]/25 rounded-xl text-xs text-zinc-200 leading-relaxed">
+                    <strong className="block text-[#C2F542] font-semibold mb-0.5">Why this mentor matched your profile:</strong>
                     {item.explanation}
                   </div>
 
                   {/* Matched tags */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {item.matchedSkills?.map((s) => (
-                      <span key={s} className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-medium">
+                      <span key={s} className="px-2.5 py-0.5 rounded-full bg-white/5 text-zinc-200 border border-white/15 text-[11px] font-medium">
                         Skill match: {s}
                       </span>
                     ))}
                     {item.matchedTopics?.map((t) => (
-                      <span key={t} className="px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-medium">
+                      <span key={t} className="px-2.5 py-0.5 rounded-full bg-[#C2F542]/10 text-[#C2F542] border border-[#C2F542]/25 text-[11px] font-medium">
                         Topic: {t}
                       </span>
                     ))}
@@ -158,69 +158,69 @@ export default function StudentMatchesPage() {
                 </div>
 
                 {/* Right: Score breakdown and Request CTA */}
-                <div className="lg:col-span-5 bg-slate-50 p-5 rounded-xl border border-slate-200 flex flex-col justify-between h-full space-y-4">
+                <div className="lg:col-span-5 bg-[#090B09] p-5 rounded-2xl border border-white/10 flex flex-col justify-between h-full space-y-4">
                   <div>
-                    <div className="flex items-center justify-between pb-3 border-b border-slate-200">
-                      <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                      <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
                         Overall Match Score
                       </span>
-                      <span className="text-2xl font-black text-emerald-600">
+                      <span className="text-3xl font-bold text-[#C2F542]">
                         {item.score}%
                       </span>
                     </div>
 
                     {/* Breakdown bars */}
-                    <div className="space-y-2 mt-3 text-xs">
+                    <div className="space-y-2.5 mt-3 text-xs">
                       <div>
-                        <div className="flex justify-between text-[11px] text-slate-600 mb-0.5">
+                        <div className="flex justify-between text-[11px] text-zinc-400 mb-1">
                           <span>Career Goals & Topics (30%)</span>
-                          <span className="font-semibold">{item.breakdown.careerGoalsScore}%</span>
+                          <span className="font-semibold text-white">{item.breakdown.careerGoalsScore}%</span>
                         </div>
-                        <div className="h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                          <div className="h-full bg-emerald-500" style={{ width: `${item.breakdown.careerGoalsScore}%` }}></div>
+                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div className="h-full bg-[#C2F542]" style={{ width: `${item.breakdown.careerGoalsScore}%` }}></div>
                         </div>
                       </div>
 
                       <div>
-                        <div className="flex justify-between text-[11px] text-slate-600 mb-0.5">
+                        <div className="flex justify-between text-[11px] text-zinc-400 mb-1">
                           <span>Skills Alignment (25%)</span>
-                          <span className="font-semibold">{item.breakdown.skillsScore}%</span>
+                          <span className="font-semibold text-white">{item.breakdown.skillsScore}%</span>
                         </div>
-                        <div className="h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                          <div className="h-full bg-blue-500" style={{ width: `${item.breakdown.skillsScore}%` }}></div>
+                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div className="h-full bg-sky-400" style={{ width: `${item.breakdown.skillsScore}%` }}></div>
                         </div>
                       </div>
 
                       <div>
-                        <div className="flex justify-between text-[11px] text-slate-600 mb-0.5">
+                        <div className="flex justify-between text-[11px] text-zinc-400 mb-1">
                           <span>Industry Alignment (20%)</span>
-                          <span className="font-semibold">{item.breakdown.industryScore}%</span>
+                          <span className="font-semibold text-white">{item.breakdown.industryScore}%</span>
                         </div>
-                        <div className="h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                          <div className="h-full bg-purple-500" style={{ width: `${item.breakdown.industryScore}%` }}></div>
+                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div className="h-full bg-purple-400" style={{ width: `${item.breakdown.industryScore}%` }}></div>
                         </div>
                       </div>
 
                       <div>
-                        <div className="flex justify-between text-[11px] text-slate-600 mb-0.5">
+                        <div className="flex justify-between text-[11px] text-zinc-400 mb-1">
                           <span>Target Role Alignment (15%)</span>
-                          <span className="font-semibold">{item.breakdown.targetRoleScore}%</span>
+                          <span className="font-semibold text-white">{item.breakdown.targetRoleScore}%</span>
                         </div>
-                        <div className="h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                          <div className="h-full bg-amber-500" style={{ width: `${item.breakdown.targetRoleScore}%` }}></div>
+                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div className="h-full bg-amber-400" style={{ width: `${item.breakdown.targetRoleScore}%` }}></div>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
-                    <span className="text-xs text-slate-500">
-                      Capacity: <strong className="text-slate-800">{item.mentor.availableCapacity} slots</strong>
+                  <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                    <span className="text-xs text-zinc-400">
+                      Capacity: <strong className="text-white">{item.mentor.availableCapacity} slots</strong>
                     </span>
 
                     <button
                       onClick={() => handleOpenRequestModal(item.mentor)}
-                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold shadow transition-colors flex items-center gap-1.5"
+                      className="px-4 py-2 bg-[#C2F542] hover:bg-[#D5FF68] text-black rounded-xl text-xs font-semibold shadow-lime-glow transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <span>Request Mentorship</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -235,42 +235,42 @@ export default function StudentMatchesPage() {
 
       {/* Request Modal */}
       {selectedMentor && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 relative animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-[#111411] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-white/15 relative">
             <button
               onClick={() => setSelectedMentor(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+              className="absolute top-4 right-4 text-zinc-400 hover:text-white"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="mb-4">
-              <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded uppercase">
+              <span className="text-[11px] font-semibold text-[#C2F542] bg-[#C2F542]/10 border border-[#C2F542]/25 px-2.5 py-0.5 rounded-full uppercase">
                 Mentorship Request
               </span>
-              <h2 className="text-xl font-bold text-slate-900 mt-1">
+              <h2 className="text-xl font-bold text-white mt-2">
                 Request Mentorship with {selectedMentor.fullName}
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-zinc-400 mt-0.5">
                 {selectedMentor.currentRole} at {selectedMentor.currentCompany}
               </p>
             </div>
 
             {requestSuccess ? (
-              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2 font-medium">
-                <CheckCircle className="w-5 h-5 shrink-0 text-emerald-600" />
+              <div className="p-4 bg-[#C2F542]/10 border border-[#C2F542]/30 rounded-xl text-[#C2F542] text-xs flex items-center gap-2 font-medium">
+                <CheckCircle className="w-5 h-5 shrink-0" />
                 <span>{requestSuccess}</span>
               </div>
             ) : (
               <form onSubmit={handleSubmitRequest} className="space-y-4">
                 {requestError && (
-                  <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-rose-700 text-xs">
+                  <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-300 text-xs">
                     {requestError}
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Your Mentoring Objective (Required, min 20 chars)
                   </label>
                   <textarea
@@ -279,25 +279,25 @@ export default function StudentMatchesPage() {
                     value={objective}
                     onChange={(e) => setObjective(e.target.value)}
                     placeholder="Briefly describe what you want to achieve through this mentorship..."
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-[#090B09] border border-white/15 text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#C2F542]"
                   />
-                  <span className="text-[10px] text-slate-400 block mt-0.5">
+                  <span className="text-[10px] text-zinc-500 block mt-1">
                     Character count: {objective.length} (minimum 20 characters)
                   </span>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex justify-end gap-2">
+                <div className="pt-3 border-t border-white/10 flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setSelectedMentor(null)}
-                    className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg"
+                    className="px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-white/5 rounded-xl"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={requestLoading || objective.length < 20}
-                    className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg shadow disabled:opacity-40"
+                    className="px-5 py-2 bg-[#C2F542] hover:bg-[#D5FF68] text-black text-xs font-semibold rounded-xl shadow-lime-glow disabled:opacity-40 cursor-pointer"
                   >
                     {requestLoading ? 'Submitting...' : 'Send Request'}
                   </button>

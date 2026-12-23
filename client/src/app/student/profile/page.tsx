@@ -77,66 +77,66 @@ export default function StudentProfilePage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div>
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-3xl font-extrabold text-white tracking-tight">
           Student Career Profile
         </h1>
-        <p className="text-slate-500 text-sm mt-1">
+        <p className="text-zinc-400 text-sm mt-1">
           Keep your academic standing, technical skills, and target industries updated to receive the most accurate mentor recommendations.
         </p>
       </div>
 
       {success && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2 font-medium">
-          <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0" />
+        <div className="p-4 bg-[#C2F542]/10 border border-[#C2F542]/25 rounded-xl text-[#C2F542] text-xs flex items-center gap-2 font-medium">
+          <CheckCircle className="w-5 h-5 text-[#C2F542] shrink-0" />
           <span>{success}</span>
         </div>
       )}
 
       {error && (
-        <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-rose-700 text-xs flex items-center gap-2">
+        <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-lg text-rose-300 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+      <form onSubmit={handleSubmit} className="bg-[#111411] p-8 rounded-2xl border border-white/10 shadow-sm space-y-6">
         <div>
-          <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100">
+          <h3 className="text-sm font-bold text-zinc-100 uppercase tracking-wider mb-4 pb-2 border-b border-white/10">
             Academic Background
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Degree</label>
+              <label className="block text-xs font-semibold text-zinc-300 mb-1">Degree</label>
               <input
                 type="text"
                 required
                 value={degree}
                 onChange={(e) => setDegree(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-white/15"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Department</label>
+              <label className="block text-xs font-semibold text-zinc-300 mb-1">Department</label>
               <input
                 type="text"
                 required
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-white/15"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Academic Year</label>
+              <label className="block text-xs font-semibold text-zinc-300 mb-1">Academic Year</label>
               <input
                 type="text"
                 required
                 value={academicYear}
                 onChange={(e) => setAcademicYear(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-white/15"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Current Semester</label>
+              <label className="block text-xs font-semibold text-zinc-300 mb-1">Current Semester</label>
               <input
                 type="number"
                 min="1"
@@ -144,22 +144,22 @@ export default function StudentProfilePage() {
                 required
                 value={currentSemester}
                 onChange={(e) => setCurrentSemester(parseInt(e.target.value, 10))}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-white/15"
               />
             </div>
           </div>
         </div>
 
         <div>
-          <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100">
+          <h3 className="text-sm font-bold text-zinc-100 uppercase tracking-wider mb-4 pb-2 border-b border-white/10">
             Target Industries & Desired Roles
           </h3>
 
           <div className="mb-4">
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Target Industries</label>
+            <label className="block text-xs font-semibold text-zinc-300 mb-1">Target Industries</label>
             <div className="flex flex-wrap gap-1.5 mb-2">
               {targetIndustries.map((ind, idx) => (
-                <span key={idx} className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium">
+                <span key={idx} className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#C2F542]/10 text-[#C2F542] border border-[#C2F542]/25 text-xs font-medium">
                   {ind}
                   <button type="button" onClick={() => removeTag(idx, setTargetIndustries)}>
                     <X className="w-3.5 h-3.5" />
@@ -173,13 +173,13 @@ export default function StudentProfilePage() {
                 value={newIndustry}
                 onChange={(e) => setNewIndustry(e.target.value)}
                 placeholder="Add target industry..."
-                className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-300"
+                className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-white/15"
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(newIndustry, setTargetIndustries, () => setNewIndustry('')); }}}
               />
               <button
                 type="button"
                 onClick={() => addTag(newIndustry, setTargetIndustries, () => setNewIndustry(''))}
-                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg"
+                className="px-3 py-1.5 bg-white/5 hover:bg-white/15 text-zinc-300 text-xs font-semibold rounded-lg"
               >
                 Add
               </button>
@@ -187,10 +187,10 @@ export default function StudentProfilePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Target Job Roles</label>
+            <label className="block text-xs font-semibold text-zinc-300 mb-1">Target Job Roles</label>
             <div className="flex flex-wrap gap-1.5 mb-2">
               {targetJobRoles.map((role, idx) => (
-                <span key={idx} className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-blue-50 text-blue-800 border border-blue-200 text-xs font-medium">
+                <span key={idx} className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-sky-500/10 text-sky-300 border border-sky-500/25 text-xs font-medium">
                   {role}
                   <button type="button" onClick={() => removeTag(idx, setTargetJobRoles)}>
                     <X className="w-3.5 h-3.5" />
@@ -204,13 +204,13 @@ export default function StudentProfilePage() {
                 value={newRole}
                 onChange={(e) => setNewRole(e.target.value)}
                 placeholder="Add target role..."
-                className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-300"
+                className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-white/15"
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(newRole, setTargetJobRoles, () => setNewRole('')); }}}
               />
               <button
                 type="button"
                 onClick={() => addTag(newRole, setTargetJobRoles, () => setNewRole(''))}
-                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg"
+                className="px-3 py-1.5 bg-white/5 hover:bg-white/15 text-zinc-300 text-xs font-semibold rounded-lg"
               >
                 Add
               </button>
@@ -219,15 +219,15 @@ export default function StudentProfilePage() {
         </div>
 
         <div>
-          <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100">
+          <h3 className="text-sm font-bold text-zinc-100 uppercase tracking-wider mb-4 pb-2 border-b border-white/10">
             Skills & Preferred Mentoring Topics
           </h3>
 
           <div className="mb-4">
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Technical Skills</label>
+            <label className="block text-xs font-semibold text-zinc-300 mb-1">Technical Skills</label>
             <div className="flex flex-wrap gap-1.5 mb-2">
               {skills.map((s, idx) => (
-                <span key={idx} className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 text-slate-800 border border-slate-200 text-xs font-medium">
+                <span key={idx} className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/5 text-zinc-100 border border-white/10 text-xs font-medium">
                   {s}
                   <button type="button" onClick={() => removeTag(idx, setSkills)}>
                     <X className="w-3.5 h-3.5" />
@@ -241,13 +241,13 @@ export default function StudentProfilePage() {
                 value={newSkill}
                 onChange={(e) => setNewSkill(e.target.value)}
                 placeholder="Add skill..."
-                className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-300"
+                className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-white/15"
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(newSkill, setSkills, () => setNewSkill('')); }}}
               />
               <button
                 type="button"
                 onClick={() => addTag(newSkill, setSkills, () => setNewSkill(''))}
-                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg"
+                className="px-3 py-1.5 bg-white/5 hover:bg-white/15 text-zinc-300 text-xs font-semibold rounded-lg"
               >
                 Add
               </button>
@@ -255,10 +255,10 @@ export default function StudentProfilePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Preferred Mentoring Topics</label>
+            <label className="block text-xs font-semibold text-zinc-300 mb-1">Preferred Mentoring Topics</label>
             <div className="flex flex-wrap gap-1.5 mb-2">
               {preferredMentoringTopics.map((top, idx) => (
-                <span key={idx} className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-purple-50 text-purple-800 border border-purple-200 text-xs font-medium">
+                <span key={idx} className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-purple-500/10 text-purple-300 border border-purple-500/25 text-xs font-medium">
                   {top}
                   <button type="button" onClick={() => removeTag(idx, setPreferredMentoringTopics)}>
                     <X className="w-3.5 h-3.5" />
@@ -272,13 +272,13 @@ export default function StudentProfilePage() {
                 value={newTopic}
                 onChange={(e) => setNewTopic(e.target.value)}
                 placeholder="Add mentoring topic..."
-                className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-300"
+                className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-white/15"
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(newTopic, setPreferredMentoringTopics, () => setNewTopic('')); }}}
               />
               <button
                 type="button"
                 onClick={() => addTag(newTopic, setPreferredMentoringTopics, () => setNewTopic(''))}
-                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg"
+                className="px-3 py-1.5 bg-white/5 hover:bg-white/15 text-zinc-300 text-xs font-semibold rounded-lg"
               >
                 Add
               </button>
@@ -289,7 +289,7 @@ export default function StudentProfilePage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-lg text-sm shadow transition-colors flex items-center justify-center gap-2"
+          className="w-full py-3 bg-[#C2F542] hover:bg-[#D5FF68] text-black font-semibold rounded-lg text-sm shadow transition-colors flex items-center justify-center gap-2"
         >
           <Save className="w-4 h-4" />
           <span>{loading ? 'Saving Profile...' : 'Save Career Profile'}</span>

@@ -61,32 +61,32 @@ export default function OfficerDashboardPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Officer Header */}
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-6 sm:p-8 text-white shadow-sm border border-slate-700 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="bg-gradient-to-br from-[#1A1F1A] via-[#111411] to-[#0B0D0B] rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C2F542]/10 border border-[#C2F542]/25 text-[#C2F542] text-xs font-semibold mb-3">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Institutional Governance Workspace</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Alumni Relations & Programme Oversight
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Alumni Relations &amp; Programme Oversight
           </h1>
-          <p className="text-slate-300 text-xs sm:text-sm mt-1">
+          <p className="text-zinc-400 text-xs sm:text-sm mt-1">
             Monitor alumni identity verification, mentor capacity health, engagement indicators, and university career metrics.
           </p>
         </div>
 
-        <div className="flex gap-2.5">
+        <div className="flex flex-wrap gap-2.5">
           <button
             onClick={handleRunEngagementAudit}
             disabled={auditLoading}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs sm:text-sm font-semibold shadow disabled:opacity-50 transition-colors flex items-center gap-1.5"
+            className="px-4 py-2.5 bg-[#C2F542] hover:bg-[#D5FF68] text-black rounded-xl text-xs sm:text-sm font-semibold shadow-lime-glow disabled:opacity-50 transition-all flex items-center gap-1.5 cursor-pointer"
           >
             <Activity className="w-4 h-4" />
             <span>{auditLoading ? 'Auditing...' : 'Run Engagement Audit'}</span>
           </button>
           <Link
             href="/officer/analytics"
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs sm:text-sm font-medium transition-colors"
+            className="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 rounded-xl text-xs sm:text-sm font-medium transition-colors"
           >
             View Full Analytics
           </Link>
@@ -94,61 +94,61 @@ export default function OfficerDashboardPage() {
       </div>
 
       {auditMsg && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-medium flex items-center gap-2">
-          <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="p-4 bg-[#C2F542]/10 border border-[#C2F542]/25 rounded-2xl text-[#C2F542] text-xs font-medium flex items-center gap-2">
+          <CheckCircle className="w-4 h-4 shrink-0" />
           <span>{auditMsg}</span>
         </div>
       )}
 
       {/* Real Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-[#111411]/95 p-5 rounded-2xl border border-white/10">
+          <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider block">
             Verified Mentors
           </span>
-          <span className="text-2xl font-bold text-slate-900 mt-1 block">
+          <span className="text-3xl font-bold text-[#C2F542] mt-1.5 block">
             {analytics?.overview.verifiedMentors || 0}
           </span>
-          <span className="text-[11px] text-slate-400 block mt-1">
+          <span className="text-[11px] text-zinc-500 block mt-1">
             {analytics?.capacity.totalSlots || 0} total mentoring capacity
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+        <div className="bg-[#111411]/95 p-5 rounded-2xl border border-white/10">
+          <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider block">
             Pending Verifications
           </span>
-          <span className="text-2xl font-bold text-slate-900 mt-1 block">
+          <span className="text-3xl font-bold text-white mt-1.5 block">
             {pendingVerifications.length}
           </span>
-          <Link href="/officer/verification" className="text-[11px] text-emerald-600 font-semibold block mt-1 hover:underline">
-            Review verification queue →
+          <Link href="/officer/verification" className="text-[11px] text-[#C2F542] font-semibold block mt-1 hover:underline">
+            Review verification queue &rarr;
           </Link>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+        <div className="bg-[#111411]/95 p-5 rounded-2xl border border-white/10">
+          <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider block">
             Active Mentorships
           </span>
-          <span className="text-2xl font-bold text-slate-900 mt-1 block">
+          <span className="text-3xl font-bold text-white mt-1.5 block">
             {analytics?.overview.activeMentorships || 0}
           </span>
-          <span className="text-[11px] text-emerald-600 font-semibold block mt-1">
+          <span className="text-[11px] text-[#C2F542] font-medium block mt-1">
             Acceptance rate: {analytics?.rates.acceptanceRate || 0}%
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+        <div className="bg-[#111411]/95 p-5 rounded-2xl border border-white/10">
+          <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider block">
             Student Satisfaction
           </span>
-          <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-2xl font-bold text-emerald-600">
+          <div className="flex items-baseline gap-1 mt-1.5">
+            <span className="text-3xl font-bold text-[#C2F542]">
               {analytics?.satisfaction.studentRating || 5.0}
             </span>
-            <span className="text-xs text-slate-400">/ 5.0</span>
+            <span className="text-xs text-zinc-500">/ 5.0</span>
           </div>
-          <span className="text-[11px] text-slate-400 block mt-1">
+          <span className="text-[11px] text-zinc-500 block mt-1">
             Based on post-session feedback
           </span>
         </div>
@@ -158,17 +158,17 @@ export default function OfficerDashboardPage() {
       <div className="space-y-4">
         <div className="flex justify-between items-center">
           <div>
-            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-600" />
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-[#C2F542]" />
               <span>Pending Alumni Verification Queue ({pendingVerifications.length})</span>
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-zinc-400 mt-0.5">
               Confirm degrees and roll numbers before alumni are promoted to active mentors.
             </p>
           </div>
           <Link
             href="/officer/verification"
-            className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
+            className="text-xs font-semibold text-[#C2F542] hover:text-[#D9FF70] flex items-center gap-1"
           >
             <span>Open Queue</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -176,31 +176,31 @@ export default function OfficerDashboardPage() {
         </div>
 
         {pendingVerifications.length === 0 ? (
-          <div className="bg-white rounded-xl p-8 border border-slate-200 text-center text-xs text-slate-400">
+          <div className="bg-[#111411]/95 rounded-2xl p-8 border border-white/10 text-center text-xs text-zinc-500">
             No alumni verification requests currently pending review.
           </div>
         ) : (
-          <div className="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden shadow-sm">
+          <div className="bg-[#111411]/95 rounded-2xl border border-white/10 divide-y divide-white/10 overflow-hidden shadow-lg">
             {pendingVerifications.slice(0, 3).map((item) => (
               <div key={item._id} className="p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-slate-900 text-base">{item.fullName}</h3>
-                    <span className="px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded text-[11px] font-semibold">
+                    <h3 className="font-bold text-white text-base">{item.fullName}</h3>
+                    <span className="px-2.5 py-0.5 bg-amber-500/10 text-amber-300 border border-amber-500/25 rounded-full text-[11px] font-semibold">
                       Pending
                     </span>
                   </div>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    {item.currentRole} at <strong className="text-slate-900">{item.currentCompany}</strong>
+                  <p className="text-xs text-zinc-400 mt-0.5">
+                    {item.currentRole} at <strong className="text-zinc-200">{item.currentCompany}</strong>
                   </p>
-                  <p className="text-[11px] text-slate-500 mt-1">
-                    Roll ID: <strong className="text-slate-700">{item.institutionalId}</strong> • {item.degree} ('{item.graduationYear})
+                  <p className="text-[11px] text-zinc-500 mt-1">
+                    Roll ID: <strong className="text-zinc-300">{item.institutionalId}</strong> &bull; {item.degree} (&apos;{item.graduationYear})
                   </p>
                 </div>
 
                 <Link
                   href="/officer/verification"
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold shadow transition-colors"
+                  className="px-4 py-2 bg-[#C2F542] hover:bg-[#D5FF68] text-black rounded-xl text-xs font-semibold shadow-lime-glow transition-all"
                 >
                   Review Record
                 </Link>
@@ -211,52 +211,52 @@ export default function OfficerDashboardPage() {
       </div>
 
       {/* Engagement Health Overview */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <div className="flex justify-between items-center pb-3 border-b border-slate-100">
+      <div className="bg-[#111411]/95 p-6 rounded-2xl border border-white/10 space-y-4">
+        <div className="flex justify-between items-center pb-3 border-b border-white/10">
           <div>
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Activity className="w-4 h-4 text-emerald-600" />
+            <h2 className="text-base font-bold text-white flex items-center gap-2">
+              <Activity className="w-4 h-4 text-[#C2F542]" />
               <span>Mentorship Relationship Health Indicators</span>
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-zinc-400">
               Computed automatically based on inactivity thresholds and session frequency.
             </p>
           </div>
           <Link
             href="/officer/engagement"
-            className="text-xs font-semibold text-emerald-600 hover:text-emerald-700"
+            className="text-xs font-semibold text-[#C2F542] hover:text-[#D9FF70]"
           >
-            Engagement Details →
+            Engagement Details &rarr;
           </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-xl">
-            <span className="text-xs font-bold text-emerald-800 uppercase block">Healthy Mentorships</span>
-            <span className="text-2xl font-extrabold text-emerald-900 mt-1 block">
+          <div className="p-4 bg-[#C2F542]/10 border border-[#C2F542]/25 rounded-2xl">
+            <span className="text-xs font-semibold text-[#C2F542] uppercase block">Healthy Mentorships</span>
+            <span className="text-2xl font-bold text-white mt-1 block">
               {analytics?.engagementHealth?.HEALTHY || 0}
             </span>
-            <span className="text-[11px] text-emerald-700 block mt-1">
-              Active sessions & regular communication
+            <span className="text-[11px] text-zinc-400 block mt-1">
+              Active sessions &amp; regular communication
             </span>
           </div>
 
-          <div className="p-4 bg-amber-50/60 border border-amber-200 rounded-xl">
-            <span className="text-xs font-bold text-amber-800 uppercase block">Needs Attention</span>
-            <span className="text-2xl font-extrabold text-amber-900 mt-1 block">
+          <div className="p-4 bg-amber-500/10 border border-amber-500/25 rounded-2xl">
+            <span className="text-xs font-semibold text-amber-300 uppercase block">Needs Attention</span>
+            <span className="text-2xl font-bold text-white mt-1 block">
               {analytics?.engagementHealth?.NEEDS_ATTENTION || 0}
             </span>
-            <span className="text-[11px] text-amber-700 block mt-1">
+            <span className="text-[11px] text-zinc-400 block mt-1">
               No activity in past 14 days
             </span>
           </div>
 
-          <div className="p-4 bg-rose-50/60 border border-rose-200 rounded-xl">
-            <span className="text-xs font-bold text-rose-800 uppercase block">Inactive Cohorts</span>
-            <span className="text-2xl font-extrabold text-rose-900 mt-1 block">
+          <div className="p-4 bg-rose-500/10 border border-rose-500/25 rounded-2xl">
+            <span className="text-xs font-semibold text-rose-300 uppercase block">Inactive Cohorts</span>
+            <span className="text-2xl font-bold text-white mt-1 block">
               {analytics?.engagementHealth?.INACTIVE || 0}
             </span>
-            <span className="text-[11px] text-rose-700 block mt-1">
+            <span className="text-[11px] text-zinc-400 block mt-1">
               No activity for 28+ days
             </span>
           </div>

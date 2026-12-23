@@ -130,14 +130,14 @@ export default function StudentSessionsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C2F542]/10 text-[#C2F542] text-xs font-semibold mb-2">
             <Calendar className="w-3.5 h-3.5" />
             <span>Session Management</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-3xl font-extrabold text-white tracking-tight">
             Mentoring Sessions
           </h1>
-          <p className="text-slate-500 text-sm mt-1">
+          <p className="text-zinc-400 text-sm mt-1">
             Schedule 1-on-1 sessions, review agendas, access virtual meeting rooms, and record outcomes.
           </p>
         </div>
@@ -145,7 +145,7 @@ export default function StudentSessionsPage() {
         {mentorships.length > 0 && (
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-semibold shadow transition-colors flex items-center gap-2"
+            className="px-4 py-2 bg-[#C2F542] hover:bg-[#D5FF68] text-black rounded-lg text-sm font-semibold shadow transition-colors flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             <span>Schedule Session</span>
@@ -154,14 +154,14 @@ export default function StudentSessionsPage() {
       </div>
 
       {loading ? (
-        <div className="py-20 text-center text-slate-400 text-sm">Loading sessions calendar...</div>
+        <div className="py-20 text-center text-zinc-500 text-sm">Loading sessions calendar...</div>
       ) : sessions.length === 0 ? (
-        <div className="bg-white rounded-xl p-12 text-center border border-slate-200 space-y-3">
-          <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+        <div className="bg-[#111411] rounded-xl p-12 text-center border border-white/10 space-y-3">
+          <div className="w-12 h-12 rounded-full bg-white/5 text-zinc-500 mx-auto flex items-center justify-center">
             <Calendar className="w-6 h-6" />
           </div>
-          <h3 className="font-bold text-slate-900 text-base">No sessions scheduled yet</h3>
-          <p className="text-slate-500 text-xs max-w-sm mx-auto">
+          <h3 className="font-bold text-white text-base">No sessions scheduled yet</h3>
+          <p className="text-zinc-400 text-xs max-w-sm mx-auto">
             {mentorships.length > 0
               ? 'Click the "Schedule Session" button above to propose your next mentoring session.'
               : 'You need an active mentorship before scheduling sessions.'}
@@ -174,40 +174,40 @@ export default function StudentSessionsPage() {
             return (
               <div
                 key={s._id}
-                className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col md:flex-row justify-between gap-6"
+                className="bg-[#111411] rounded-xl border border-white/10 p-6 shadow-sm flex flex-col md:flex-row justify-between gap-6"
               >
                 <div className="space-y-2.5 flex-1">
                   <div className="flex items-center gap-2">
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                         isCompleted
-                          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                          : 'bg-blue-50 text-blue-800 border border-blue-200'
+                          ? 'bg-[#C2F542]/10 text-[#C2F542] border border-[#C2F542]/25'
+                          : 'bg-sky-500/10 text-sky-300 border border-sky-500/25'
                       }`}
                     >
                       {s.status}
                     </span>
-                    <span className="text-xs text-slate-500 flex items-center gap-1 font-medium">
+                    <span className="text-xs text-zinc-400 flex items-center gap-1 font-medium">
                       <Clock className="w-3.5 h-3.5" />
                       {s.durationMinutes} minutes
                     </span>
                   </div>
 
-                  <h3 className="font-bold text-slate-900 text-lg">{s.title}</h3>
+                  <h3 className="font-bold text-white text-lg">{s.title}</h3>
 
-                  <div className="text-xs text-slate-600 font-semibold flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-emerald-600" />
+                  <div className="text-xs text-zinc-400 font-semibold flex items-center gap-1.5">
+                    <Calendar className="w-4 h-4 text-[#C2F542]" />
                     <span>{formatDateTime(s.scheduledAt)}</span>
                   </div>
 
                   {s.agenda && (
-                    <p className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100 leading-relaxed">
+                    <p className="text-xs text-zinc-400 bg-[#090B09] p-3 rounded-lg border border-white/10 leading-relaxed">
                       <strong>Agenda:</strong> {s.agenda}
                     </p>
                   )}
 
                   {s.studentNotes && (
-                    <div className="text-xs text-slate-600 bg-emerald-50/50 p-2.5 rounded border border-emerald-100">
+                    <div className="text-xs text-zinc-400 bg-[#C2F542]/10 p-2.5 rounded border border-[#C2F542]/20">
                       <strong>Your Notes:</strong> {s.studentNotes}
                     </div>
                   )}
@@ -219,7 +219,7 @@ export default function StudentSessionsPage() {
                       href={s.meetingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold shadow transition-colors flex items-center gap-1.5"
+                      className="px-4 py-2 bg-[#C2F542] hover:bg-[#D5FF68] text-black rounded-lg text-xs font-semibold shadow transition-colors flex items-center gap-1.5"
                     >
                       <Video className="w-3.5 h-3.5" />
                       <span>Join Meeting</span>
@@ -229,9 +229,9 @@ export default function StudentSessionsPage() {
                   {isCompleted && (
                     <button
                       onClick={() => setFeedbackSession(s)}
-                      className="px-3.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 bg-amber-500/10 hover:bg-amber-500/25 text-amber-300 border border-amber-500/25 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5"
                     >
-                      <Star className="w-3.5 h-3.5 text-amber-600" />
+                      <Star className="w-3.5 h-3.5 text-amber-400" />
                       <span>Submit Session Feedback</span>
                     </button>
                   )}
@@ -244,64 +244,64 @@ export default function StudentSessionsPage() {
 
       {/* Schedule Session Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 relative animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#111411] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-white/10 relative animate-in fade-in duration-200">
             <button
               onClick={() => setIsModalOpen(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+              className="absolute top-4 right-4 text-zinc-500 hover:text-white"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="mb-4">
-              <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded uppercase">
+              <span className="text-[11px] font-semibold text-[#C2F542] bg-[#C2F542]/10 px-2 py-0.5 rounded uppercase">
                 Schedule Session
               </span>
-              <h2 className="text-xl font-bold text-slate-900 mt-1">Book a Mentorship Session</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="text-xl font-bold text-white mt-1">Book a Mentorship Session</h2>
+              <p className="text-xs text-zinc-400">
                 Automatic schedule overlap conflict prevention enabled.
               </p>
             </div>
 
             {formError && (
-              <div className="p-3 mb-4 bg-rose-50 border border-rose-200 rounded-lg text-rose-700 text-xs">
+              <div className="p-3 mb-4 bg-rose-500/10 border border-rose-500/30 rounded-lg text-rose-300 text-xs">
                 {formError}
               </div>
             )}
 
             <form onSubmit={handleCreateSession} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Session Title</label>
+                <label className="block text-xs font-semibold text-zinc-300 mb-1">Session Title</label>
                 <input
                   type="text"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. System Design Mock Interview"
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-white/15 focus:outline-none focus:ring-2 focus:ring-[#C2F542] focus:border-[#C2F542]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Date & Time</label>
+                <label className="block text-xs font-semibold text-zinc-300 mb-1">Date & Time</label>
                 <input
                   type="datetime-local"
                   required
                   value={scheduledAt}
                   onChange={(e) => setScheduledAt(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-white/15 focus:outline-none focus:ring-2 focus:ring-[#C2F542] focus:border-[#C2F542]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-300 mb-1">
                     Duration (Minutes)
                   </label>
                   <select
                     value={durationMinutes}
                     onChange={(e) => setDurationMinutes(parseInt(e.target.value, 10))}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-white/15 bg-[#111411]"
                   >
                     <option value={30}>30 Minutes</option>
                     <option value={45}>45 Minutes</option>
@@ -311,7 +311,7 @@ export default function StudentSessionsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-300 mb-1">
                     Meeting Link (Optional)
                   </label>
                   <input
@@ -319,13 +319,13 @@ export default function StudentSessionsPage() {
                     value={meetingUrl}
                     onChange={(e) => setMeetingUrl(e.target.value)}
                     placeholder="https://meet.google.com/..."
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-white/15"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-zinc-300 mb-1">
                   Agenda & Discussion Points
                 </label>
                 <textarea
@@ -333,22 +333,22 @@ export default function StudentSessionsPage() {
                   value={agenda}
                   onChange={(e) => setAgenda(e.target.value)}
                   placeholder="Outline topics you'd like to cover with your mentor..."
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-white/15"
                 />
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex justify-end gap-2">
+              <div className="pt-3 border-t border-white/10 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg"
+                  className="px-4 py-2 text-xs font-semibold text-zinc-400 hover:bg-white/10 rounded-lg"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={formLoading}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg shadow disabled:opacity-40"
+                  className="px-5 py-2 bg-[#C2F542] hover:bg-[#D5FF68] text-black text-xs font-semibold rounded-lg shadow disabled:opacity-40"
                 >
                   {formLoading ? 'Booking...' : 'Confirm Session'}
                 </button>
@@ -360,44 +360,44 @@ export default function StudentSessionsPage() {
 
       {/* Submit Feedback Modal */}
       {feedbackSession && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 relative animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#111411] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-white/10 relative animate-in fade-in duration-200">
             <button
               onClick={() => setFeedbackSession(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+              className="absolute top-4 right-4 text-zinc-500 hover:text-white"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="mb-4">
-              <span className="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded uppercase">
+              <span className="text-[11px] font-semibold text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded uppercase">
                 Session Evaluation
               </span>
-              <h2 className="text-xl font-bold text-slate-900 mt-1">
+              <h2 className="text-xl font-bold text-white mt-1">
                 Feedback for: {feedbackSession.title}
               </h2>
             </div>
 
             {feedbackSuccess ? (
-              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2 font-medium">
-                <CheckCircle className="w-5 h-5 shrink-0 text-emerald-600" />
+              <div className="p-4 bg-[#C2F542]/10 border border-[#C2F542]/25 rounded-xl text-[#C2F542] text-xs flex items-center gap-2 font-medium">
+                <CheckCircle className="w-5 h-5 shrink-0 text-[#C2F542]" />
                 <span>{feedbackSuccess}</span>
               </div>
             ) : (
               <form onSubmit={handleSubmitFeedback} className="space-y-4">
                 {feedbackError && (
-                  <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-rose-700 text-xs">
+                  <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-lg text-rose-300 text-xs">
                     {feedbackError}
                   </div>
                 )}
 
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Overall Rating (1-5)</label>
+                    <label className="block font-semibold text-zinc-300 mb-1">Overall Rating (1-5)</label>
                     <select
                       value={overallRating}
                       onChange={(e) => setOverallRating(parseInt(e.target.value, 10))}
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white"
+                      className="w-full px-3 py-1.5 rounded-lg border border-white/15 bg-[#111411]"
                     >
                       <option value={5}>5 - Excellent</option>
                       <option value={4}>4 - Good</option>
@@ -408,11 +408,11 @@ export default function StudentSessionsPage() {
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Communication (1-5)</label>
+                    <label className="block font-semibold text-zinc-300 mb-1">Communication (1-5)</label>
                     <select
                       value={communicationRating}
                       onChange={(e) => setCommunicationRating(parseInt(e.target.value, 10))}
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white"
+                      className="w-full px-3 py-1.5 rounded-lg border border-white/15 bg-[#111411]"
                     >
                       <option value={5}>5 - Outstanding</option>
                       <option value={4}>4 - Clear</option>
@@ -423,11 +423,11 @@ export default function StudentSessionsPage() {
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Usefulness (1-5)</label>
+                    <label className="block font-semibold text-zinc-300 mb-1">Usefulness (1-5)</label>
                     <select
                       value={usefulnessRating}
                       onChange={(e) => setUsefulnessRating(parseInt(e.target.value, 10))}
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white"
+                      className="w-full px-3 py-1.5 rounded-lg border border-white/15 bg-[#111411]"
                     >
                       <option value={5}>5 - Highly Actionable</option>
                       <option value={4}>4 - Informative</option>
@@ -438,11 +438,11 @@ export default function StudentSessionsPage() {
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Goal Progress (1-5)</label>
+                    <label className="block font-semibold text-zinc-300 mb-1">Goal Progress (1-5)</label>
                     <select
                       value={goalProgressRating}
                       onChange={(e) => setGoalProgressRating(parseInt(e.target.value, 10))}
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white"
+                      className="w-full px-3 py-1.5 rounded-lg border border-white/15 bg-[#111411]"
                     >
                       <option value={5}>5 - Substantial Progress</option>
                       <option value={4}>4 - Good Progress</option>
@@ -454,7 +454,7 @@ export default function StudentSessionsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-300 mb-1">
                     Comments or Reflection
                   </label>
                   <textarea
@@ -462,21 +462,21 @@ export default function StudentSessionsPage() {
                     value={comments}
                     onChange={(e) => setComments(e.target.value)}
                     placeholder="Share any key takeaways or areas for future sessions..."
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-white/15"
                   />
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex justify-end gap-2">
+                <div className="pt-3 border-t border-white/10 flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setFeedbackSession(null)}
-                    className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg"
+                    className="px-4 py-2 text-xs font-semibold text-zinc-400 hover:bg-white/10 rounded-lg"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg shadow"
+                    className="px-5 py-2 bg-[#C2F542] hover:bg-[#D5FF68] text-black text-xs font-semibold rounded-lg shadow"
                   >
                     Submit Feedback
                   </button>
