@@ -6,17 +6,35 @@
   input:not([type='checkbox']):not([type='radio']):not([type='range']),
   select,
   textarea {
+    background-color: #ffffff;
+    color: #0f172a;
+    color-scheme: light;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #94a3b8;
+  }
+
+  .dark input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  .dark select,
+  .dark textarea {
     background-color: #090b09;
     color: #f4f4f5;
     color-scheme: dark;
   }
-  input::placeholder,
-  textarea::placeholder {
+  .dark input::placeholder,
+  .dark textarea::placeholder {
     color: #71717a;
   }
 }
 
 :root {
+  --foreground-rgb: 15, 23, 42;
+  --background-rgb: 248, 250, 252;
+  --acid-lime: #16a34a;
+}
+
+.dark {
   --foreground-rgb: 244, 244, 245;
   --background-rgb: 7, 9, 7;
   --acid-lime: #c2f542;
@@ -30,6 +48,14 @@ body {
 }
 
 .bg-obsidian-grid {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+.dark .bg-obsidian-grid {
   background-color: #070907;
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
@@ -39,22 +65,38 @@ body {
 
 .bg-lime-beams {
   background:
+    radial-gradient(ellipse 55% 40% at 88% 4%, rgba(16, 185, 129, 0.09) 0%, rgba(16, 185, 129, 0.02) 45%, transparent 75%),
+    radial-gradient(ellipse 40% 30% at 15% 20%, rgba(16, 185, 129, 0.04) 0%, transparent 70%);
+}
+
+.dark .bg-lime-beams {
+  background:
     radial-gradient(ellipse 55% 40% at 88% 4%, rgba(194, 245, 66, 0.22) 0%, rgba(132, 204, 22, 0.06) 45%, transparent 75%),
     radial-gradient(ellipse 40% 30% at 15% 20%, rgba(194, 245, 66, 0.05) 0%, transparent 70%);
 }
 
-/* Custom dark scrollbars */
+/* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0e0b;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #272d27;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0b0e0b;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #272d27;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
   background: #404a40;
 }

@@ -72,7 +72,7 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
 
   if (allowedRoles && (loading || !isAuthenticated || !role || !allowedRoles.includes(role))) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-sm text-zinc-400">
+      <div className="min-h-[60vh] flex items-center justify-center text-sm text-slate-500 dark:text-zinc-400">
         Verifying access permissions...
       </div>
     );
